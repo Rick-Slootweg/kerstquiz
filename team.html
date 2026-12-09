@@ -15,16 +15,18 @@
     <h1 class="lichtkrant"><span class="titel">De Kerstquiz</span></h1>
     <p class="uitleg">Eén telefoon per team. Deze telefoon blijft de hele quiz jullie teamtelefoon, <b>door alle rondes heen</b>.</p>
     <form id="meld-form">
-      <input id="naam" maxlength="24" placeholder="Teamnaam" autocomplete="off" required>
-      <div class="label" style="margin-top:6px">Wie zitten er in het team?</div>
+      <label for="naam">Teamnaam <span class="nodig">(verplicht)</span><span class="teller" id="teller">0/16</span></label>
+      <input id="naam" maxlength="16" autocomplete="off" required>
+      <label for="speler1" style="margin-top:6px">Wie zitten er in het team? <span class="nodig">(minstens één naam)</span></label>
       <div id="spelers">
-        <input class="speler" maxlength="20" placeholder="Speler 1" autocomplete="off" required>
-        <input class="speler" maxlength="20" placeholder="Speler 2" autocomplete="off">
-        <input class="speler" maxlength="20" placeholder="Speler 3" autocomplete="off">
-        <input class="speler" maxlength="20" placeholder="Speler 4" autocomplete="off">
-        <input class="speler" maxlength="20" placeholder="Speler 5" autocomplete="off">
-        <input class="speler" maxlength="20" placeholder="Speler 6" autocomplete="off">
+        <input class="speler" id="speler1" maxlength="20" placeholder="Speler 1" autocomplete="off" required aria-label="Speler 1">
+        <input class="speler" maxlength="20" placeholder="Speler 2" autocomplete="off" aria-label="Speler 2">
+        <input class="speler" maxlength="20" placeholder="Speler 3" autocomplete="off" aria-label="Speler 3">
+        <input class="speler" maxlength="20" placeholder="Speler 4" autocomplete="off" aria-label="Speler 4">
+        <input class="speler" maxlength="20" placeholder="Speler 5" autocomplete="off" aria-label="Speler 5" hidden>
+        <input class="speler" maxlength="20" placeholder="Speler 6" autocomplete="off" aria-label="Speler 6" hidden>
       </div>
+      <button type="button" class="extra" id="extra">+ nog een speler</button>
       <button class="knop vol" id="meld-knop">Meedoen</button>
     </form>
     <p class="fout" id="meld-fout"></p>
@@ -32,6 +34,7 @@
 </section>
 
 <section class="s" id="s-wacht">
+  <div class="teamchip" id="w-chip"></div>
   <div class="midden">
     <div class="label" id="w-label">Jullie doen mee</div>
     <div class="groot naam" id="w-naam"></div>
@@ -42,6 +45,7 @@
 </section>
 
 <section class="s" id="s-stand">
+  <div class="teamchip" id="st-chip"></div>
   <div class="label" id="st-label"></div>
   <div class="groot" id="st-kop">Tussenstand</div>
   <div class="lijst" id="st-lijst"></div>
@@ -50,7 +54,7 @@
 
 <section class="s" id="s-ronde"></section>
 
-<div id="verbinding"></div>
+<div id="verbinding" role="status"></div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -89,10 +93,18 @@
     aanpassen = false;
     meld(); teken();
   };
+  const teller = () => ($("teller").textContent = $("naam").value.length + "/16");
+  $("naam").addEventListener("input", teller);
+  $("extra").onclick = () => {
+    const leeg = [...document.querySelectorAll(".speler")].find((x) => x.hidden);
+    if (leeg) { leeg.hidden = false; leeg.focus(); }
+    $("extra").hidden = ![...document.querySelectorAll(".speler")].some((x) => x.hidden);
+  };
   $("aanpassen").onclick = () => {
     aanpassen = true;
     $("naam").value = ik.naam; $("naam").disabled = true;
-    document.querySelectorAll(".speler").forEach((x, i) => (x.value = ik.spelers[i] || ""));
+    document.querySelectorAll(".speler").forEach((x, i) => { x.value = ik.spelers[i] || ""; if (x.value) x.hidden = false; });
+    teller();
     $("meld-knop").textContent = "Opslaan";
     teken();
   };
@@ -103,7 +115,9 @@
     if (!ik || aanpassen) { rondeNu = null; $("s-ronde").innerHTML = ""; return toon("s-meld"); }
     const wij = staat && staat.teams.find((t) => t.id === ik.id);
     document.body.style.setProperty("--wij", (wij && wij.kleur) || "#f2c26b");
+    ["w-chip", "st-chip"].forEach((id) => { $(id).innerHTML = wij ? `<span class="stip" style="background:${wij.kleur};color:${wij.kleur}"></span>${S.esc(wij.naam)}` : ""; $(id).style.setProperty("--k", wij ? wij.kleur : "transparent"); });
     if (!staat || staat.fase === "lobby" || !wij) {
+      $("w-label").textContent = "Jullie doen mee";
       $("w-naam").textContent = ik.naam;
       $("w-naam").style.color = (wij && wij.kleur) || "";
       $("w-spelers").textContent = (ik.spelers || []).join(" · ");
@@ -140,6 +154,14 @@
       return toon("s-ronde");
     }
     rondeNu = null; $("s-ronde").innerHTML = "";
+    // Finale: pas de stand laten zien als het grote scherm de winnaar heeft onthuld.
+    if (staat.fase === "einde" && !staat.eindeKlaar) {
+      $("st-label").textContent = "De Kerstquiz 2026";
+      $("st-kop").textContent = "De finale";
+      $("st-lijst").innerHTML = ""; $("st-lijst").dataset.html = "";
+      $("st-tekst").textContent = "Kijk naar het grote scherm: de eindstand wordt onthuld, van de laatste plaats naar de winnaar.";
+      return toon("s-stand");
+    }
     // Tussenstand of einde
     const rij = [...staat.teams].sort((a, b) => b.totaal - a.totaal);
     const plaats = (t) => rij.findIndex((y) => y.totaal === t.totaal) + 1;
@@ -153,7 +175,7 @@
 
   // Verbindingsstatus
   setInterval(() => {
-    if (!gezienOp) { $("verbinding").textContent = Date.now() - start > 6000 ? `Geen quiz gevonden met code ${kamer}. Klopt de code?` : ""; return; }
+    if (!gezienOp) { $("verbinding").innerHTML = Date.now() - start > 6000 ? `Geen quiz gevonden met code ${S.esc(kamer)}. Klopt de code? <a href="index.html">Andere code invullen</a>` : ""; return; }
     $("verbinding").textContent = Date.now() - gezienOp > 8000 ? "Verbinding met het grote scherm kwijt…" : "";
     if (staat && staat.fase === "ronde") $("verbinding").textContent = "";
   }, 1000);
