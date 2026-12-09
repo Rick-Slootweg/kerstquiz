@@ -377,13 +377,13 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 
 /* Het programma in de lobby: elke ronde staat er alvast in haar eigen letter en kleur. */
 #programma .rnaam { line-height: 1.1; }
-#programma .rnaam[data-r="geospel"]   { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: -0.02em; color: #fff1d6; }
-#programma .rnaam[data-r="muziek"]    { font-family: "Bungee", sans-serif; font-weight: 400; color: #fff; text-shadow: 0 0 0.08em #fff, 0 0 0.35em #ff4fa3, 0 0 0.8em #ff4fa3; }
-#programma .rnaam[data-r="pixelate"]  { font-family: "Press Start 2P", monospace; font-size: 0.7em; color: #ff4f93; text-shadow: 0.18em 0.18em 0 #22c7e8; }
-#programma .rnaam[data-r="kennis"]    { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 700; color: #e2b45a; }
-#programma .rnaam[data-r="tijdlijn"]  { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 1.2em; color: #fff6dc; }
-#programma .rnaam[data-r="raadsels"]  { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; color: #16161a; background: linear-gradient(transparent 12%, #ffd84d 12%, #ffd84d 88%, transparent 88%); padding: 0 0.25em; justify-self: start; }
-#programma .rnaam[data-r="zandloper"] { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; color: #ecc89a; }
+.rnaam[data-r="geospel"]   { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: -0.02em; color: #fff1d6; }
+.rnaam[data-r="muziek"]    { font-family: "Bungee", sans-serif; font-weight: 400; color: #fff; text-shadow: 0 0 0.08em #fff, 0 0 0.35em #ff4fa3, 0 0 0.8em #ff4fa3; }
+.rnaam[data-r="pixelate"]  { font-family: "Press Start 2P", monospace; font-size: 0.7em; color: #ff4f93; text-shadow: 0.18em 0.18em 0 #22c7e8; }
+.rnaam[data-r="kennis"]    { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 700; color: #e2b45a; }
+.rnaam[data-r="tijdlijn"]  { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 1.2em; color: #fff6dc; }
+.rnaam[data-r="raadsels"]  { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; color: #16161a; background: linear-gradient(transparent 12%, #ffd84d 12%, #ffd84d 88%, transparent 88%); padding: 0 0.25em; justify-self: start; }
+.rnaam[data-r="zandloper"] { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; color: #ecc89a; }
 
 /* ===== Elke ronde haar eigen aankondiging =====
    Op de beamer (#intro) en op de iPad (#s-wacht) staat de naam van de komende ronde in de stijl van die
@@ -460,3 +460,6 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 
 @media (prefers-reduced-motion: reduce) { #intro[data-r] .rtitel { animation: none !important; } }
 [data-r="pixelate"] .teamchip, [data-r="tijdlijn"] .teamchip { color: #1b1712; }
+
+/* "Hierna: …" onder de tussenstand: de naam iets groter, in de stijl van de volgende ronde. */
+#tussen-hint .rnaam { display: inline-block; margin-left: 0.25em; font-size: 1.35em; vertical-align: -0.08em; }
