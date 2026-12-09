@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a050b">
+<title>De Kerstquiz</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body class="tel">
+
+<section class="s" id="s-meld">
+  <div class="midden">
+    <h1 class="lichtkrant"><span class="titel">De Kerstquiz</span></h1>
+    <p class="uitleg">Eén telefoon per team. Deze telefoon blijft de hele quiz jullie teamtelefoon, <b>door alle rondes heen</b>.</p>
+    <form id="meld-form">
+      <input id="naam" maxlength="24" placeholder="Teamnaam" autocomplete="off" required>
+      <div class="label" style="margin-top:6px">Wie zitten er in het team?</div>
+      <div id="spelers">
+        <input class="speler" maxlength="20" placeholder="Speler 1" autocomplete="off" required>
+        <input class="speler" maxlength="20" placeholder="Speler 2" autocomplete="off">
+        <input class="speler" maxlength="20" placeholder="Speler 3" autocomplete="off">
+        <input class="speler" maxlength="20" placeholder="Speler 4" autocomplete="off">
+        <input class="speler" maxlength="20" placeholder="Speler 5" autocomplete="off">
+        <input class="speler" maxlength="20" placeholder="Speler 6" autocomplete="off">
+      </div>
+      <button class="knop vol" id="meld-knop">Meedoen</button>
+    </form>
+    <p class="fout" id="meld-fout"></p>
+  </div>
+</section>
+
+<section class="s" id="s-wacht">
+  <div class="midden">
+    <div class="label" id="w-label">Jullie doen mee</div>
+    <div class="groot naam" id="w-naam"></div>
+    <p class="uitleg" id="w-spelers"></p>
+    <p class="uitleg" id="w-tekst">Kijk naar het grote scherm. De quiz begint zo.</p>
+    <button class="knop omlijnd" id="aanpassen" hidden>Spelers aanpassen</button>
+  </div>
+</section>
+
+<section class="s" id="s-stand">
+  <div class="label" id="st-label"></div>
+  <div class="groot" id="st-kop">Tussenstand</div>
+  <div class="lijst" id="st-lijst"></div>
+  <p class="uitleg" id="st-tekst"></p>
+</section>
+
+<section class="s" id="s-ronde"></section>
+
+<div id="verbinding"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gedeeld.js"></script>
+<script>
+(function () {
+  const S = window.Spel;
+  const $ = (id) => document.getElementById(id);
+  const kamer = (new URLSearchParams(location.search).get("k") || "").toUpperCase();
+  if (!kamer) { location.href = "index.html"; return; }
+  const OPSLAG = "kerstquiz-team-" + kamer;
+  let ik = null;
+  try { ik = JSON.parse(localStorage.getItem(OPSLAG)); } catch {}
+  let staat = null, gezienOp = 0, aanpassen = false;
+
+  const verb = S.verbind(kamer, opBericht);
+  function opBericht(m) {
+    if (!m) return;
+    if (m.type === "vol" && ik && m.id === ik.id) { localStorage.removeItem(OPSLAG); ik = null; $("meld-fout").textContent = "Het spel zit vol. Doe mee met een ander team."; teken(); }
+    if (m.type !== "staat") return;
+    staat = m; gezienOp = Date.now();
+    if (ik && !m.teams.find((t) => t.id === ik.id)) meld();
+    teken();
+  }
+  function meld() { verb.stuur({ type: "meld", id: ik.id, naam: ik.naam, spelers: ik.spelers }); }
+  if (ik) meld(); else verb.stuur({ type: "vraag" });
+
+  $("meld-form").onsubmit = (e) => {
+    e.preventDefault();
+    const naam = $("naam").value.trim();
+    const spelers = [...document.querySelectorAll(".speler")].map((x) => x.value.trim()).filter(Boolean);
+    if (!naam || !spelers.length) return;
+    if (!ik && staat && staat.teams.some((t) => t.naam.toLowerCase() === naam.toLowerCase())) { $("meld-fout").textContent = "Die teamnaam is al gekozen."; return; }
+    ik = Object.assign(ik || { id: S.id() }, { naam: ik ? ik.naam : naam, spelers });
+    localStorage.setItem(OPSLAG, JSON.stringify(ik));
+    aanpassen = false;
+    meld(); teken();
+  };
+  $("aanpassen").onclick = () => {
+    aanpassen = true;
+    $("naam").value = ik.naam; $("naam").disabled = true;
+    document.querySelectorAll(".speler").forEach((x, i) => (x.value = ik.spelers[i] || ""));
+    $("meld-knop").textContent = "Opslaan";
+    teken();
+  };
+
+  function toon(id) { ["s-meld", "s-wacht", "s-stand", "s-ronde"].forEach((s) => $(s).classList.toggle("aan", s === id)); }
+  let rondeNu = null;
+  function teken() {
+    if (!ik || aanpassen) { rondeNu = null; $("s-ronde").innerHTML = ""; return toon("s-meld"); }
+    const wij = staat && staat.teams.find((t) => t.id === ik.id);
+    document.body.style.setProperty("--wij", (wij && wij.kleur) || "#f2c26b");
+    if (!staat || staat.fase === "lobby" || !wij) {
+      $("w-naam").textContent = ik.naam;
+      $("w-naam").style.color = (wij && wij.kleur) || "";
+      $("w-spelers").textContent = (ik.spelers || []).join(" · ");
+      $("w-tekst").textContent = wij ? "Jullie staan op het grote scherm. De quiz begint zo." : "Even verbinden met het grote scherm…";
+      $("aanpassen").hidden = !(staat && staat.fase === "lobby");
+      rondeNu = null; $("s-ronde").innerHTML = "";
+      return toon("s-wacht");
+    }
+    if (staat.fase === "intro") {
+      $("w-label").textContent = `Ronde ${staat.nr} van ${staat.aantal}`;
+      $("w-naam").textContent = staat.ronde.naam;
+      $("w-naam").style.color = "";
+      $("w-spelers").textContent = staat.ronde.wat || "";
+      $("w-tekst").textContent = "Let op het grote scherm. Zo meteen spelen jullie hier mee.";
+      $("aanpassen").hidden = true;
+      rondeNu = null; $("s-ronde").innerHTML = "";
+      return toon("s-wacht");
+    }
+    if (staat.fase === "ronde" && staat.ronde && staat.ronde.team) {
+      // Het spel van de ronde, in dit venster. Het team is al bekend, dus niet opnieuw aanmelden.
+      const sleutel = staat.ronde.id + staat.nr;
+      if (rondeNu !== sleutel) {
+        const u = new URL(S.adres(staat.ronde.team), location.href);
+        u.searchParams.set("k", kamer);
+        u.searchParams.set("kq", kamer);
+        u.searchParams.set("ik", JSON.stringify({ id: ik.id, naam: ik.naam, spelers: ik.spelers, kleur: wij.kleur }));
+        $("s-ronde").innerHTML = "";
+        const f = document.createElement("iframe");
+        f.src = u.toString();
+        f.allow = "vibrate; autoplay";
+        $("s-ronde").appendChild(f);
+        rondeNu = sleutel;
+      }
+      return toon("s-ronde");
+    }
+    rondeNu = null; $("s-ronde").innerHTML = "";
+    // Tussenstand of einde
+    const rij = [...staat.teams].sort((a, b) => b.totaal - a.totaal);
+    const plaats = (t) => rij.findIndex((y) => y.totaal === t.totaal) + 1;
+    $("st-label").textContent = staat.fase === "einde" ? "De Kerstquiz 2026" : `Na ronde ${staat.nr} van ${staat.aantal}`;
+    $("st-kop").textContent = staat.fase === "einde" ? (plaats(wij) === 1 ? "Gewonnen!" : "Eindstand") : "Tussenstand";
+    const html = rij.map((t) => `<div class="rij ${t.id === ik.id ? "wij" : ""}"><span class="plaats">${plaats(t)}</span><span class="stip" style="background:${t.kleur};color:${t.kleur}"></span><span class="nm">${S.esc(t.naam)}</span><b>${t.totaal}${staat.erbij && staat.erbij[t.id] ? ` <small style="color:var(--goud);font-size:.7em">+${staat.erbij[t.id]}</small>` : ""}</b></div>`).join("");
+    if ($("st-lijst").dataset.html !== html) { $("st-lijst").innerHTML = html; $("st-lijst").dataset.html = html; }
+    $("st-tekst").textContent = staat.fase === "einde" ? "Bedankt voor het meespelen en fijne feestdagen!" : "Kijk naar het grote scherm voor de volgende ronde.";
+    toon("s-stand");
+  }
+
+  // Verbindingsstatus
+  setInterval(() => {
+    if (!gezienOp) { $("verbinding").textContent = Date.now() - start > 6000 ? `Geen quiz gevonden met code ${kamer}. Klopt de code?` : ""; return; }
+    $("verbinding").textContent = Date.now() - gezienOp > 8000 ? "Verbinding met het grote scherm kwijt…" : "";
+    if (staat && staat.fase === "ronde") $("verbinding").textContent = "";
+  }, 1000);
+  const start = Date.now();
+  setInterval(() => { if (!staat) verb.stuur({ type: "vraag" }); }, 3000);
+  teken();
+})();
+</script>
+</body>
+</html>
