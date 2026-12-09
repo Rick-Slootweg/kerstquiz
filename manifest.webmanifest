@@ -1,0 +1,24 @@
+{
+ "name": "De Kerstquiz",
+ "short_name": "Kerstquiz",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#1a050b",
+ "theme_color": "#1a050b",
+ "lang": "nl",
+ "icons": [
+  {
+   "src": "icoon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icoon-maskeerbaar.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

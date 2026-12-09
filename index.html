@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a050b">
 <title>De grote Leeff × Gift Stories Kerstquiz</title>
 <link rel="stylesheet" href="stijl.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kerstquiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body class="begin">
   <main>
@@ -17,6 +23,15 @@
       <div style="display:flex;gap:12px"><input id="k" name="k" maxlength="4" autocomplete="off" required>
       <button class="knop">Meedoen</button></div>
     </form>
+<p class="apptip" id="apptip" hidden>Tip voor de iPad: tik op <b>Deel</b> en kies <b>Zet op beginscherm</b>. Open de quiz daarna via het icoon: dan zonder adresbalk, net als een app.</p>
+<script>
+  // Alleen tonen in Safari op iPad of iPhone, en niet als de quiz al als app (vanaf het beginscherm) open staat.
+  (function () {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const alsApp = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    if (ios && !alsApp) document.getElementById("apptip").hidden = false;
+  })();
+</script>
   </main>
 </body>
 </html>

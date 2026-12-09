@@ -369,3 +369,8 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 @media (min-width:700px) { .tel .s { gap: 24px; } .tel .lijst .rij { font-size: 1.3rem; } }
 
 .qr-adres { overflow-wrap: anywhere; font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.3; }
+
+/* Hint om de quiz als app op het beginscherm te zetten (alleen Safari op iPad/iPhone). */
+.apptip { margin: 20px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font-size: .95rem; line-height: 1.45; color: var(--zacht, #d9c7b8); font-weight: 500; }
+.apptip[hidden] { display: none; }
+.apptip b { color: var(--goud-licht, #f6d78b); }
