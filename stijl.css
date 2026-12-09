@@ -384,3 +384,79 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 #programma .rnaam[data-r="tijdlijn"]  { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 1.2em; color: #fff6dc; }
 #programma .rnaam[data-r="raadsels"]  { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; color: #16161a; background: linear-gradient(transparent 12%, #ffd84d 12%, #ffd84d 88%, transparent 88%); padding: 0 0.25em; justify-self: start; }
 #programma .rnaam[data-r="zandloper"] { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; color: #ecc89a; }
+
+/* ===== Elke ronde haar eigen aankondiging =====
+   Op de beamer (#intro) en op de iPad (#s-wacht) staat de naam van de komende ronde in de stijl van die
+   ronde, met een eigen achtergrond en een eigen manier van verschijnen. .r2 is het laatste woord. */
+.rtitel { text-transform: none !important; letter-spacing: normal; }
+#intro .rtitel { display: none; margin: 0; font-size: clamp(4rem, 8.5vw, 10rem); line-height: 1; font-weight: 400; text-wrap: balance; }
+#intro[data-r] .lichtkrant { display: none; }
+#intro[data-r] .rtitel { display: block; }
+#intro[data-r]::before, #s-wacht[data-r]::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+#intro[data-r], #s-wacht[data-r] { isolation: isolate; }
+#s-wacht { position: relative; }
+#s-wacht[data-r]::before { position: fixed; }
+.tel .rtitel { font-size: clamp(2.6rem, 11vw, 4.4rem); line-height: 1.05; font-weight: 400; overflow-wrap: anywhere; }
+.tel .rtitel .r1, .tel .rtitel .r2 { overflow-wrap: normal; }
+
+/* Verdwaald met Kerst: nachtelijke wereld, sierletter, "Kerst" schuin in goud. */
+[data-r="geospel"]::before { background: radial-gradient(ellipse at 50% 120%, #1d3a6b 0, transparent 60%), radial-gradient(circle at 20% 20%, #ffffff10 0 1px, transparent 2px) 0 0 / 7vh 7vh, #05070d; }
+[data-r="geospel"] .rtitel { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: -0.035em; color: #fff1d6; }
+[data-r="geospel"] .rtitel .r2 { font-style: italic; padding-right: 0.12em; background: linear-gradient(100deg, #fff1d6, #f0c27b 45%, #b8862f 65%, #fff1d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#intro[data-r="geospel"] .rtitel { animation: rVervaag 1400ms var(--curve) both; }
+@keyframes rVervaag { from { opacity: 0; filter: blur(18px); letter-spacing: 0.08em; } }
+
+/* Muziek: roze neon dat aanflikkert in een platenzaak. */
+[data-r="muziek"]::before { background: repeating-radial-gradient(circle at 88% 112%, #ffffff09 0 2px, transparent 2px 9px), radial-gradient(ellipse at 50% 50%, #ff4fa322, transparent 60%), #0c0614; }
+[data-r="muziek"] .rtitel { font-family: "Bungee", sans-serif; color: #fff; text-shadow: 0 0 0.06em #fff, 0 0 0.25em #ff4fa3, 0 0 0.6em #ff4fa3, 0 0 1.2em #ff4fa380; }
+#intro[data-r="muziek"] .rtitel { animation: rNeon 1600ms linear both; }
+@keyframes rNeon { 0%, 18%, 22%, 40%, 44% { opacity: 0.08; text-shadow: none; } 20%, 42%, 100% { opacity: 1; } }
+
+/* Pixelate: crème papier, pixelletters die in blokken scherp worden. */
+[data-r="pixelate"]::before { background: #fff6dc; }
+[data-r="pixelate"] .rtitel { font-family: "Press Start 2P", monospace; font-size: clamp(3rem, 7vw, 8rem); line-height: 1.2; color: #1a1240; }
+.tel [data-r="pixelate"] .rtitel, .tel #s-wacht[data-r="pixelate"] .rtitel { font-size: clamp(1.8rem, 8vw, 3rem); }
+[data-r="pixelate"] .rtitel .r2 { color: #ff4f93; text-shadow: 0.08em 0.08em 0 #22c7e8; }
+[data-r="pixelate"] .label, [data-r="pixelate"] .uitleg, #intro[data-r="pixelate"] .wat { color: #675f8a; }
+#intro[data-r="pixelate"] .stappen span { color: #c4145a; }
+#intro[data-r="pixelate"] .stappen i { background: #1a124022; }
+#intro[data-r="pixelate"] .stappen i.klaar, #intro[data-r="pixelate"] .stappen i.nu { background: #ff4f93; box-shadow: none; }
+#intro[data-r="pixelate"] .rtitel { animation: rPixel 1200ms steps(6, end) both; }
+@keyframes rPixel { from { filter: blur(22px); transform: scale(1.15); } }
+
+/* Algemene kennis: oude atlas met breedte- en lengtegraden, messing boekletter. */
+[data-r="kennis"]::before { background: repeating-linear-gradient(0deg, #e2b45a12 0 1px, transparent 1px 11vh), repeating-linear-gradient(90deg, #e2b45a12 0 1px, transparent 1px 11vh), radial-gradient(ellipse at 50% 40%, #16403a, transparent 70%), #081a17; }
+[data-r="kennis"] .rtitel { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 700; color: #e2b45a; letter-spacing: -0.01em; }
+[data-r="kennis"] .rtitel .r2 { color: #f6ecd6; }
+#intro[data-r="kennis"] .rtitel { animation: rOmhoog 1200ms var(--curve) both; }
+@keyframes rOmhoog { from { opacity: 0; transform: translateY(6vh); } }
+
+/* De Tijdlijn: krantenpapier, gotische kop die erop gestempeld wordt. */
+[data-r="tijdlijn"]::before { background: radial-gradient(ellipse at 50% 40%, #fffaf0, #efe4c8 80%), #efe4c8; }
+[data-r="tijdlijn"] .rtitel { font-family: "UnifrakturMaguntia", serif; color: #1b1712; font-size: clamp(4.5rem, 12vw, 13rem); border-top: 0.04em solid #1b1712; border-bottom: 0.04em solid #1b1712; padding: 0.05em 0.3em 0.12em; }
+.tel #s-wacht[data-r="tijdlijn"] .rtitel { font-size: clamp(3rem, 14vw, 5rem); }
+[data-r="tijdlijn"] .label, [data-r="tijdlijn"] .uitleg, #intro[data-r="tijdlijn"] .wat { color: #4a4237; }
+#intro[data-r="tijdlijn"] .stappen span { color: #1b1712; }
+#intro[data-r="tijdlijn"] .stappen i { background: #1b171222; }
+#intro[data-r="tijdlijn"] .stappen i.klaar, #intro[data-r="tijdlijn"] .stappen i.nu { background: #1b1712; box-shadow: none; }
+#intro[data-r="tijdlijn"] .rtitel { animation: rStempel 700ms cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes rStempel { from { opacity: 0; transform: scale(2.2) rotate(-4deg); } 85% { opacity: 1; transform: scale(0.97) rotate(0deg); } to { transform: none; } }
+
+/* Plaatjesraadsels: speurdersbureau, typemachineletters en een gele markeerstift die eroverheen gaat. */
+[data-r="raadsels"]::before { background: radial-gradient(circle at 50% 38%, #ffecaa1c, transparent 45%), #0b0b0d; }
+[data-r="raadsels"] .rtitel { font-family: "Special Elite", "Courier New", monospace; color: #16161a; padding: 0 0.2em;
+  background: linear-gradient(transparent 14%, #ffd84d 14%, #ffd84d 86%, transparent 86%) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#intro[data-r="raadsels"] .rtitel { animation: rTyp 1100ms steps(16, end) both, rStift 700ms var(--curve) 1150ms both; }
+@keyframes rTyp { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rStift { from { background-size: 0% 100%; color: #ffd84d; } to { background-size: 100% 100%; color: #16161a; } }
+
+/* De Zandloper: Finns 30 Seconds-kaartjes. Donkere showroom, vette crème hoofdletters, koperen streep. */
+[data-r="zandloper"]::before { background: linear-gradient(180deg, #15110ecc, #15110ef0), url("../zandloper/fotos/kop.jpg") center / cover, #15110e; }
+.tel [data-r="zandloper"]::before, .tel #s-wacht[data-r="zandloper"]::before { background: radial-gradient(ellipse 80% 70% at 50% 35%, #3a2d22, transparent 75%), #15110e; }
+[data-r="zandloper"] .rtitel { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase !important; letter-spacing: 0.01em; color: #f6f1e7; }
+[data-r="zandloper"] .rtitel .r2 { box-shadow: inset 0 -0.12em 0 #c8955a; }
+#intro[data-r="zandloper"] .rtitel { animation: rSchuif 900ms var(--veer) both; }
+@keyframes rSchuif { from { opacity: 0; transform: translateX(-8vw); } }
+
+@media (prefers-reduced-motion: reduce) { #intro[data-r] .rtitel { animation: none !important; } }
+[data-r="pixelate"] .teamchip, [data-r="tijdlijn"] .teamchip { color: #1b1712; }

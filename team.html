@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a050b">
 <title>De grote Leeff × Gift Stories Kerstquiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Bungee&family=Press+Start+2P&family=Libre+Caslon+Text:wght@700&family=UnifrakturMaguntia&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="stijl.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icoon-180.png">
@@ -132,6 +133,7 @@
     document.body.style.setProperty("--wij", (wij && wij.kleur) || "#f2c26b");
     ["w-chip", "st-chip"].forEach((id) => { $(id).innerHTML = wij ? `<span class="stip" style="background:${wij.kleur};color:${wij.kleur}"></span>${S.esc(wij.naam)}` : ""; $(id).style.setProperty("--k", wij ? wij.kleur : "transparent"); });
     if (!staat || staat.fase === "lobby" || !wij) {
+      $("w-naam").classList.remove("rtitel"); delete $("s-wacht").dataset.r;
       $("w-label").textContent = "Jullie doen mee";
       $("w-naam").textContent = ik.naam;
       $("w-naam").style.color = (wij && wij.kleur) || "";
@@ -143,7 +145,10 @@
     }
     if (staat.fase === "intro") {
       $("w-label").textContent = `Ronde ${staat.nr} van ${staat.aantal}`;
-      $("w-naam").textContent = staat.ronde.naam;
+      const w = String(staat.ronde.naam).split(" "), laatste = w.pop();
+      $("w-naam").innerHTML = `<span class="r1">${S.esc(w.join(" "))}</span> <span class="r2">${S.esc(laatste)}</span>`;
+      $("w-naam").classList.add("rtitel");
+      $("s-wacht").dataset.r = staat.ronde.id;
       $("w-naam").style.color = "";
       $("w-spelers").textContent = staat.ronde.wat || "";
       $("w-tekst").textContent = "Let op het grote scherm. Zo meteen spelen jullie hier mee.";
