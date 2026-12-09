@@ -87,16 +87,8 @@ kbd { font: 700 0.72em "Figtree", sans-serif; padding: 0.2em 0.55em; border-radi
 #opening.open .welkom { animation: omhoog 900ms var(--curve) 1300ms both; }
 #opening.open .lichtkrant.groot { animation: doekTitel 1300ms var(--veer) 1500ms both, gloei 3s ease-in-out 2.8s infinite; }
 @keyframes doekTitel { from { opacity: 0; transform: scale(0.6) rotate(-3deg); } to { opacity: 1; transform: none; } }
-#opening .bord { display: flex; align-items: stretch; gap: 1vw; font-size: clamp(1.4rem, 2.6vw, 3rem); opacity: 0; perspective: 800px; }
-#opening.open .bord { animation: omhoog 900ms var(--curve) 2300ms both; }
-#opening .vandaag { display: flex; align-items: center; padding: 0 0.7em; border-radius: 0.3em; background: var(--goud); color: #2a0710; font-family: var(--kop); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
-#opening .klep { display: flex; align-items: center; min-width: 15em; min-height: 1.9em; padding: 0 0.8em; border-radius: 0.3em;
-  background: linear-gradient(180deg, #1c060c 0 49%, #000 49% 51%, #2a0a12 51%); box-shadow: inset 0 0 0 2px rgba(242, 194, 107, 0.35), 0 1vh 2vh rgba(0, 0, 0, 0.5);
-  color: var(--ivoor); font-weight: 800; white-space: nowrap; transform-origin: 50% 50%; }
-#opening .klep b { font-family: var(--kop); font-weight: 900; color: var(--goud); margin-right: 0.6em; }
-#opening .klep.slot { color: var(--goud-licht); }
-#opening .klep.om { animation: klap 520ms var(--curve); }
-@keyframes klap { 0% { transform: rotateX(0); } 50% { transform: rotateX(-90deg); filter: brightness(0.6); } 100% { transform: rotateX(0); } }
+#opening .roem { font-size: clamp(1.6rem, 2.8vw, 3.2rem); font-weight: 800; color: var(--goud-licht); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); opacity: 0; }
+#opening.open .roem { animation: omhoog 900ms var(--curve) 2300ms both; }
 @keyframes omhoog { from { opacity: 0; transform: translateY(3vh); } to { opacity: 1; transform: none; } }
 @keyframes gloei { 50% { filter: drop-shadow(0 0 3vh rgba(255, 217, 138, 0.55)); } }
 #opening .vloer { position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; z-index: 1;
