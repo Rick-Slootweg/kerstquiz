@@ -315,3 +315,57 @@ svg { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+
+/* Visuele regie, december 2026: bediening en scherminhoud houden de hoofdrol. */
+html { scrollbar-color: var(--goud, var(--inkt)) transparent; scrollbar-width: thin; }
+::selection { background: var(--goud, var(--marker, #ffd23f)); color: var(--inkt, #1a050b); }
+input, textarea { caret-color: var(--goud, var(--inkt)); }
+button, input { touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--goud, var(--inkt)); outline-offset: 5px; }
+h1,h2,h3 { text-wrap: balance; }
+.uitleg { text-wrap: pretty; }
+@media (min-width: 700px) {
+  .tel .s:not(#s-ronde) { padding-left: max(32px, calc((100vw - 760px)/2)); padding-right: max(32px, calc((100vw - 760px)/2)); }
+  .tel .uitleg { font-size: 1.2rem; }
+  .tel input { min-height: 64px; }
+  .tel .knop { min-height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%), #18070e; }
+:root { --zacht: #dec8bf; --veer: cubic-bezier(.16,1,.3,1); }
+.schijnwerper { opacity: .30; mix-blend-mode: screen; }
+#opening.open .schijnwerper { opacity: .22; }
+.hoofd:first-child, .hoofd:last-child { animation: none; }
+.presenteren .pres { letter-spacing: .22em; }
+.medaillon { box-shadow: 0 0 0 .45vh #e6bd77, 0 0 0 1.1vh #51162a, 0 0 0 1.25vh #b58b4f, 0 2vh 5vh #14030aa0; }
+.doek { filter: saturate(.72); }
+#sneeuw { opacity: .52; }
+.lichtkrant { border-radius: .12em; background: #290c16; }
+.lichtkrant .titel, .lichtkrant .voor { text-shadow: none; }
+.lichtkrant::before, .lichtkrant::after { animation-duration: 3.6s; }
+#opening.open .lichtkrant.groot { animation: doekTitel 1300ms var(--curve) 1500ms both; }
+#opening .roem { font-weight: 500; font-size: clamp(1.4rem,2.2vw,2.8rem); }
+#opening .vloer { opacity: .35; }
+#lobby.aan { grid-template-columns: minmax(0,1.1fr) minmax(0,.95fr) minmax(240px,.9fr); gap: 4vh 3vw; }
+#lobby .qrkaart { width: 100%; padding: 2vw; border-radius: 12px; box-shadow: 0 20px 55px #0005; }
+#lobby #qr { width: 100%; padding: 10px; box-sizing: border-box; border-radius: 0; }
+#lobby h1 { font-size: clamp(3rem,6.6vw,8rem); }
+#programma li { background: transparent; border-radius: 0; border-bottom: 1px solid #f2c26b24; padding: .38em 0; grid-template-columns: 1.5em 1fr auto; }
+.lteam { border-width: 1px; border-radius: 10px; }
+.balk { background: #fbf3e409; border-radius: 8px; }
+.balk .baan { height: 24%; border-radius: 3px; }
+.balk .vul { border-radius: 3px; box-shadow: none; background: var(--k); }
+#eindstand .rij { border-radius: 8px; }
+.knop { border-radius: 12px; background: var(--goud-licht); box-shadow: 0 6px 16px #0003; }
+.tel .midden { width: 100%; max-width: 680px; align-self: center; gap: 24px; }
+.tel .lichtkrant, .begin .lichtkrant { align-self: stretch; font-size: clamp(3rem,8vw,5rem); }
+.tel input, .begin input { border-radius: 8px; background: #ffffff0c; }
+.tel .lijst .rij { padding: 18px; border-radius: 8px; }
+.tel .groot { font-size: clamp(2.6rem,6vw,4.5rem); }
+@media (min-width:700px) { .tel .s { gap: 24px; } .tel .lijst .rij { font-size: 1.3rem; } }
+
+.qr-adres { overflow-wrap: anywhere; font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.3; }
