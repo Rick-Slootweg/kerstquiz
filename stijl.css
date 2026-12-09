@@ -66,7 +66,9 @@ kbd { font: 700 0.72em "Figtree", sans-serif; padding: 0.2em 0.55em; border-radi
 .lichtkrant::before { top: 0.05em; }
 .lichtkrant::after { bottom: 0.05em; animation-delay: 0.6s; }
 @keyframes lampjes { 50% { filter: brightness(0.45); } }
-.lichtkrant .titel { display: block; color: var(--ivoor); text-shadow: 0 0 0.25em rgba(255, 217, 138, 0.55); }
+.lichtkrant .voor { display: block; font-size: 0.3em; letter-spacing: 0.08em; line-height: 1.1; margin-bottom: 0.08em; color: var(--goud-licht); text-shadow: 0 0 0.3em rgba(255, 217, 138, 0.45); }
+.lichtkrant .voor b { color: var(--goud); font-weight: 900; }
+.lichtkrant .titel { display: block; text-align: center; color: var(--ivoor); text-shadow: 0 0 0.25em rgba(255, 217, 138, 0.55); }
 
 /* ================= Groot scherm ================= */
 .grootscherm { overflow: hidden; height: 100vh; }
@@ -187,7 +189,7 @@ kbd { font: 700 0.72em "Figtree", sans-serif; padding: 0.2em 0.55em; border-radi
   background: var(--ivoor); color: #2a0710; border-radius: 22px; padding: 2.4vh 2.4vh 1.8vh; text-align: center;
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 6px var(--ivoor), inset 0 0 0 8px var(--goud);
 }
-#qr { width: min(40vh, 460px); aspect-ratio: 1; }
+#qr { width: min(40vh, 460px); aspect-ratio: 1; margin: 0 auto; padding: 1.4vh; background: #fff; border-radius: 12px; box-sizing: content-box; }
 #qr svg { width: 100%; height: 100%; display: block; }
 .qr-adres { margin-top: 1.4vh; font-size: clamp(1.4rem, 1.8vw, 2.1rem); font-weight: 800; }
 .qr-uitleg { color: #7a4a10; font-size: clamp(0.95rem, 1.1vw, 1.25rem); margin: 0.4vh 0 0.6vh; }

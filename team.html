@@ -5,14 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a050b">
-<title>De Kerstquiz</title>
+<title>De grote Leeff × Gift Stories Kerstquiz</title>
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body class="tel">
 
 <section class="s" id="s-meld">
   <div class="midden">
-    <h1 class="lichtkrant"><span class="titel">De Kerstquiz</span></h1>
+    <h1 class="lichtkrant"><span class="titel"><span class="voor">De grote Leeff <b>×</b> Gift Stories</span>Kerstquiz</span></h1>
     <p class="uitleg">Eén telefoon per team. Deze telefoon blijft de hele quiz jullie teamtelefoon, <b>door alle rondes heen</b>.</p>
     <form id="meld-form">
       <label for="naam">Teamnaam <span class="nodig">(verplicht)</span><span class="teller" id="teller">0/16</span></label>
@@ -156,7 +156,7 @@
     rondeNu = null; $("s-ronde").innerHTML = "";
     // Finale: pas de stand laten zien als het grote scherm de winnaar heeft onthuld.
     if (staat.fase === "einde" && !staat.eindeKlaar) {
-      $("st-label").textContent = "De Kerstquiz 2026";
+      $("st-label").textContent = "De grote Kerstquiz 2026";
       $("st-kop").textContent = "De finale";
       $("st-lijst").innerHTML = ""; $("st-lijst").dataset.html = "";
       $("st-tekst").textContent = "Kijk naar het grote scherm: de eindstand wordt onthuld, van de laatste plaats naar de winnaar.";
@@ -165,7 +165,7 @@
     // Tussenstand of einde
     const rij = [...staat.teams].sort((a, b) => b.totaal - a.totaal);
     const plaats = (t) => rij.findIndex((y) => y.totaal === t.totaal) + 1;
-    $("st-label").textContent = staat.fase === "einde" ? "De Kerstquiz 2026" : `Na ronde ${staat.nr} van ${staat.aantal}`;
+    $("st-label").textContent = staat.fase === "einde" ? "De grote Kerstquiz 2026" : `Na ronde ${staat.nr} van ${staat.aantal}`;
     $("st-kop").textContent = staat.fase === "einde" ? (plaats(wij) === 1 ? "Gewonnen!" : "Eindstand") : "Tussenstand";
     const html = rij.map((t) => `<div class="rij ${t.id === ik.id ? "wij" : ""}"><span class="plaats">${plaats(t)}</span><span class="stip" style="background:${t.kleur};color:${t.kleur}"></span><span class="nm">${S.esc(t.naam)}</span><b>${t.totaal}${staat.erbij && staat.erbij[t.id] ? ` <small style="color:var(--goud);font-size:.7em">+${staat.erbij[t.id]}</small>` : ""}</b></div>`).join("");
     if ($("st-lijst").dataset.html !== html) { $("st-lijst").innerHTML = html; $("st-lijst").dataset.html = html; }
