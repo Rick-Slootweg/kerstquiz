@@ -597,3 +597,29 @@ body[data-prijs="brons"] { background: radial-gradient(ellipse at 50% 18%, #5a32
 body[data-prijs="knipoog"] { background: radial-gradient(ellipse at 50% 18%, #5a1424, #18070e 70%) fixed; }
 body[data-prijs="eervol"] { background: radial-gradient(ellipse at 50% 18%, #5a1424, #18070e 70%) fixed; }
 @media (prefers-reduced-motion: reduce) { body[data-prijs="knipoog"] .prijs .knipoog { animation: none !important; } }
+
+/* Dansende poppetjes (10 dec 2026): drie collega's dansen in een polonaise onderlangs het scherm
+   zodra de winnaar bekend is. De koppen komen uit fotos/ (lokaal, gaat niet online); ontbreekt een foto,
+   dan valt dat poppetje weg. */
+#einde > .dansers { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+.danser { position: absolute; bottom: 0; left: 0; width: 15vh; height: 27vh; opacity: 0; transform: translateX(-20vw); }
+#einde.klaar .danser { opacity: 1; animation: polonaise 17s linear calc(3.5s + var(--i) * 1.15s) infinite both; }
+@keyframes polonaise { 0% { transform: translateX(-20vw); } 70%, 100% { transform: translateX(110vw); } }
+.danser .dans { position: absolute; inset: 0; animation: hup 0.46s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes hup { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-2.2vh) rotate(5deg); } }
+.danser .lijf { position: absolute; left: 0; bottom: 0; width: 100%; height: 66%; overflow: visible; filter: drop-shadow(0 1vh 1.4vh #0008); }
+.danser .lijf .arm, .danser .lijf .been { transform-box: view-box; }
+.danser .arm.l { transform-origin: 27px 20px; animation: armL 0.46s ease-in-out infinite alternate; }
+.danser .arm.r { transform-origin: 73px 20px; animation: armR 0.46s ease-in-out infinite alternate; }
+.danser .been.l { transform-origin: 41px 92px; animation: beenL 0.46s ease-in-out infinite alternate; }
+.danser .been.r { transform-origin: 59px 92px; animation: beenR 0.46s ease-in-out infinite alternate; }
+@keyframes armL { from { transform: rotate(20deg); } to { transform: rotate(150deg); } }
+@keyframes armR { from { transform: rotate(-150deg); } to { transform: rotate(-20deg); } }
+@keyframes beenL { from { transform: rotate(-22deg); } to { transform: rotate(8deg); } }
+@keyframes beenR { from { transform: rotate(-8deg); } to { transform: rotate(22deg); } }
+.danser .kop { position: absolute; left: 50%; top: 0; width: 12vh; height: 12vh; margin-left: -6vh; animation: knik 0.92s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes knik { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+.danser .kop img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 0.4vh #fbf3e4, 0 1vh 2vh #0009; }
+.danser .kop .muts { position: absolute; width: 90%; height: auto; aspect-ratio: 120 / 100; left: 2%; top: -48%; transform: rotate(-14deg); }
+.danser:nth-child(2) .dans, .danser:nth-child(2) .arm, .danser:nth-child(2) .been { animation-delay: -0.23s; }
+@media (prefers-reduced-motion: reduce) { #einde.klaar .danser { animation: none; transform: translateX(calc(4vw + var(--i) * 16vh)); } .danser .dans, .danser .arm, .danser .been, .danser .kop { animation: none !important; } }
