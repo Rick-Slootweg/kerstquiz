@@ -200,7 +200,7 @@
   // ---------- De finale op de iPad: iedere plaats krijgt een eigen scherm ----------
   const BEKER = `<svg viewBox="0 0 120 140"><path d="M30 10H90V44C90 66 76 80 60 82C44 80 30 66 30 44Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><path d="M30 20H12C12 44 22 54 34 56M90 20H108C108 44 98 54 86 56" fill="none" stroke="url(#p-goud)" stroke-width="7" stroke-linecap="round"/><path d="M52 82H68V100H52Z" fill="url(#p-goud)"/><path d="M34 100H86L92 122H28Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><rect x="24" y="122" width="72" height="12" rx="3" fill="#2a1a10"/><path d="M42 18C40 36 44 56 54 70" stroke="#fffbe6" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" fill="none"/><text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#7a561b">1</text><defs><linearGradient id="p-goud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="0.4" stop-color="#e9c46a"/><stop offset="0.7" stop-color="#b8862f"/><stop offset="1" stop-color="#f3d58a"/></linearGradient></defs></svg>`;
   const medaille = (n, a, b, c) => `<svg viewBox="0 0 120 150"><path d="M38 0H58L66 58H46Z" fill="#c8102e"/><path d="M62 0H82L74 58H54Z" fill="#1f5fae"/><circle cx="60" cy="100" r="44" fill="url(#p-m${n})" stroke="${c}" stroke-width="3"/><circle cx="60" cy="100" r="34" fill="none" stroke="${c}" stroke-opacity="0.6" stroke-width="2"/><text x="60" y="117" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="${c}">${n}</text><path d="M30 84C34 72 44 64 54 62" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round" fill="none"/><defs><linearGradient id="p-m${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs></svg>`;
-  const LANTAARN = `<svg viewBox="0 0 120 150"><defs><radialGradient id="p-vlam" cx="0.5" cy="0.6" r="0.5"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient><linearGradient id="p-rood" x1="0" x2="1"><stop offset="0" stop-color="#7a0f1f"/><stop offset="0.4" stop-color="#d81e36"/><stop offset="1" stop-color="#8a1222"/></linearGradient></defs><circle class="gloed" cx="60" cy="92" r="52" fill="url(#p-vlam)" opacity="0.45"/><path d="M48 18C48 4 72 4 72 18" fill="none" stroke="#3a3a3f" stroke-width="5" stroke-linecap="round"/><path d="M40 24H80L86 40H34Z" fill="url(#p-rood)" stroke="#5a0a16" stroke-width="2"/><rect x="38" y="40" width="44" height="76" rx="6" fill="#ffe7a6" fill-opacity="0.28" stroke="url(#p-rood)" stroke-width="7"/><path d="M60 42V114" stroke="url(#p-rood)" stroke-width="4"/><rect x="54" y="84" width="12" height="22" rx="2" fill="#fbf3e4"/><path class="vlam" d="M60 64C54 72 54 80 60 84C66 80 66 72 60 64Z" fill="url(#p-vlam)"/><path d="M60 70C58 74 58 79 60 82C62 79 62 74 60 70Z" fill="#fffbe6"/><path d="M34 116H86L82 128H38Z" fill="url(#p-rood)" stroke="#5a0a16" stroke-width="2"/><path d="M44 46V108" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const KERSTBAL = `<svg viewBox="0 0 120 150"><defs><radialGradient id="p-bal" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="#ff6b7d"/><stop offset="0.55" stop-color="#d81e36"/><stop offset="1" stop-color="#6e0a18"/></radialGradient><linearGradient id="p-dop" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset="0.4" stop-color="#f3d58a"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M60 2V20" stroke="#c9a24f" stroke-width="2"/><path d="M52 8C52 0 68 0 68 8" fill="none" stroke="#c9a24f" stroke-width="2.5"/><rect x="48" y="18" width="24" height="14" rx="3" fill="url(#p-dop)"/><circle cx="60" cy="88" r="56" fill="url(#p-bal)"/><path d="M14 74C30 62 90 62 106 74" stroke="#f3d58a" stroke-opacity="0.7" stroke-width="3" fill="none"/><ellipse cx="44" cy="90" rx="6" ry="8" fill="#2a0a10"/><circle cx="46" cy="87" r="2" fill="#ffffff"/><path class="knipoog" d="M68 92Q76 82 84 92" stroke="#2a0a10" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40 108Q60 126 82 108" stroke="#2a0a10" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="34" cy="106" r="6" fill="#ff9aa6" opacity="0.6"/><circle cx="90" cy="106" r="6" fill="#ff9aa6" opacity="0.6"/><ellipse cx="36" cy="60" rx="12" ry="7" fill="#ffffff" opacity="0.35" transform="rotate(-30 36 60)"/></svg>`;
   const ROZET = `<svg viewBox="0 0 120 150"><path d="M44 70L30 146L50 134L58 150L64 74ZM76 70L90 146L70 134L62 150L56 74Z" fill="#c8102e"/><g fill="url(#p-roz)">${Array.from({ length: 16 }, (_, i) => `<ellipse cx="60" cy="30" rx="11" ry="24" transform="rotate(${i * 22.5} 60 60)"/>`).join("")}</g><circle cx="60" cy="60" r="24" fill="#fbf3e4" stroke="#c9a24f" stroke-width="3"/><defs><linearGradient id="p-roz" x1="0" x2="1"><stop offset="0" stop-color="#7a1424"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs></svg>`;
   let prijsNu = null, feestKlok = null;
   function zetPrijs(soort, beeld = "") {
@@ -221,24 +221,25 @@
     } else if (soort === "zilver" || soort === "brons") {
       const k = soort === "zilver" ? ["#e6e9ee", "#b9c0c8", "#ffffff"] : ["#e0a06a", "#b06d34", "#ffe0c0"];
       conf({ particleCount: 70, spread: 80, startVelocity: 38, origin: { x: 0.5, y: 0.35 }, colors: k });
-    } else if (soort === "lantaarn") {
-      conf({ particleCount: 45, spread: 70, startVelocity: 20, origin: { x: 0.5, y: 0.2 }, colors: ["#ffc24a", "#ff7a1a", "#fff6c8", "#d81e36"], shapes: ["circle"], scalar: 0.8, gravity: 0.35, ticks: 260 });
+    } else if (soort === "knipoog") {
+      conf({ particleCount: 60, spread: 90, startVelocity: 30, origin: { x: 0.5, y: 0.3 }, colors: ["#d81e36", "#1f9d55", "#f2c26b", "#ffffff"] });
     }
   }
   function eindPrijs(p, laatste, aantal) {
     const zet = (soort, beeld, label, kop, tekst) => { zetPrijs(soort, beeld); $("st-label").textContent = label; $("st-kop").textContent = kop; $("st-tekst").textContent = tekst; };
     if (p === 1) zet("goud", BEKER, "Winnaar van de grote Kerstquiz 2026", "Kampioen!",
-      "Tot de volgende kerstquiz mogen jullie het iedereen vertellen: jullie zijn de slimste van Leeff en Gift Stories. Fijne feestdagen!");
-    else if (p === laatste && aantal > 3) zet("lantaarn", LANTAARN, `Plek ${p}`, "De rode lantaarn",
-      "Net als in de Tour de France: wie achteraan eindigt, krijgt de rode lantaarn. Jullie hielden het licht aan voor de rest. Fijne feestdagen!");
+      "Tot de volgende kerstquiz mogen jullie het overal ongevraagd vertellen. Doe dat vooral. Fijne feestdagen!");
+    else if (p === laatste && aantal > 3) zet("knipoog", KERSTBAL, `Plek ${p}`, "Iemand moet de laatste zijn",
+      "En jullie waren zo vriendelijk om dat op jullie te nemen. Namens alle andere teams: dank jullie wel! Fijne feestdagen!");
     else if (p === 2) zet("zilver", medaille(2, "#ffffff", "#9aa3ad", "#5d6670"), "Tweede plaats", "Zilver!",
-      "Alleen de kampioen was jullie voor. Fijne feestdagen!");
+      "Oftewel: de eerste verliezer. Grapje, knap gedaan! Fijne feestdagen!");
     else if (p === 3) zet("brons", medaille(3, "#ffd9b0", "#a8652e", "#6e3d14"), "Derde plaats", "Brons!",
-      "Een plek op het podium, daar mogen jullie trots op zijn. Fijne feestdagen!");
+      "Genoeg om mee te pronken, net te weinig om mee op te scheppen. Fijne feestdagen!");
     else zet("eervol", ROZET, `Plek ${p}`, "Eervolle vermelding",
-      p === 4 ? "Net naast het podium. Bedankt voor het meespelen en fijne feestdagen!"
-              : "Jullie hebben de andere teams flink aan het werk gezet. Bedankt voor het meespelen en fijne feestdagen!");
+      p === 4 ? "Net naast het podium. Volgend jaar gewoon iemand van het winnende team omkopen. Fijne feestdagen!"
+              : "Niet op het podium, wel in de uitslag. Dat telt ook. Een beetje. Fijne feestdagen!");
   }
+
 
 
   // Verbindingsstatus
