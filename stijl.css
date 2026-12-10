@@ -584,13 +584,16 @@ body[data-prijs="goud"] .tel .prijs, body[data-prijs="goud"] .prijs { animation:
 @keyframes kqGlans { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 body[data-prijs="zilver"] #s-stand .groot { color: #e6e9ee; }
 body[data-prijs="brons"] #s-stand .groot { color: #e0a06a; }
-body[data-prijs="poedel"] #s-stand .groot { color: #e2b07a; }
-body[data-prijs="poedel"] .prijs { animation: prijsIn 900ms var(--veer) both, lepel 1.6s ease-in-out 900ms infinite alternate; }
+body[data-prijs="lantaarn"] #s-stand .groot { color: #ff6a6a; text-shadow: 0 0 0.4em #ff7a1a66; }
+body[data-prijs="lantaarn"] .prijs { transform-origin: 50% 4%; animation: prijsIn 900ms var(--veer) both, lepel 2.2s ease-in-out 900ms infinite alternate; }
+body[data-prijs="lantaarn"] .prijs .vlam, body[data-prijs="lantaarn"] .prijs .gloed { transform-box: fill-box; transform-origin: 50% 100%; animation: vlam 180ms ease-in-out infinite alternate; }
+@keyframes vlam { from { transform: scale(0.94, 0.9); opacity: 0.85; } to { transform: scale(1.04, 1.06); opacity: 1; } }
 @keyframes lepel { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .tel .prijs, body[data-prijs] .prijs, body[data-prijs="goud"] #s-stand .groot { animation: none !important; } }
 #einde.klaar > * { flex-shrink: 0; }
 body[data-prijs] #s-stand .lijst { text-align: left; }
 body[data-prijs="zilver"] { background: radial-gradient(ellipse at 50% 18%, #4a5260, #15161c 70%) fixed; }
 body[data-prijs="brons"] { background: radial-gradient(ellipse at 50% 18%, #5a3216, #1a0f08 70%) fixed; }
-body[data-prijs="poedel"] { background: radial-gradient(ellipse at 50% 18%, #4a3220, #17100a 70%) fixed; }
+body[data-prijs="lantaarn"] { background: radial-gradient(ellipse at 50% 18%, #5a1a10, #180806 70%) fixed; }
 body[data-prijs="eervol"] { background: radial-gradient(ellipse at 50% 18%, #5a1424, #18070e 70%) fixed; }
+@media (prefers-reduced-motion: reduce) { body[data-prijs="lantaarn"] .prijs .vlam, body[data-prijs="lantaarn"] .prijs .gloed { animation: none !important; } }
