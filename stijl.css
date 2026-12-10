@@ -446,7 +446,16 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 [data-r="raadsels"]::before { background: radial-gradient(circle at 50% 38%, #ffecaa1c, transparent 45%), #0b0b0d; }
 [data-r="raadsels"] .rtitel { font-family: "Special Elite", "Courier New", monospace; color: #16161a; padding: 0.1em 0.22em 0.14em;
   background: linear-gradient(#ffd84d, #ffd84d) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-#intro[data-r="raadsels"] .rtitel { animation: rTyp 1100ms steps(16, end) both, rStift 700ms var(--curve) 1150ms both; }
+#intro[data-r="raadsels"] .rtitel { --stift-uit: #ffd84d; --stift-aan: #16161a; animation: rTyp 1100ms steps(16, end) both, stiftLus 7s var(--curve) 1150ms infinite both; }
+/* De stift gaat over de titel, blijft staan, veegt weg en komt terug, zolang de aankondiging in beeld is. */
+@keyframes stiftLus {
+  0%     { background-size: 0% 100%;   background-position: 0 0;    color: var(--stift-uit); }
+  10%    { background-size: 100% 100%; background-position: 0 0;    color: var(--stift-aan); }
+  78%    { background-size: 100% 100%; background-position: 0 0;    color: var(--stift-aan); }
+  78.1%  { background-size: 100% 100%; background-position: 100% 0; color: var(--stift-aan); }
+  88%    { background-size: 0% 100%;   background-position: 100% 0; color: var(--stift-uit); }
+  100%   { background-size: 0% 100%;   background-position: 100% 0; color: var(--stift-uit); }
+}
 @keyframes rTyp { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rStift { from { background-size: 0% 100%; color: #ffd84d; } to { background-size: 100% 100%; color: #16161a; } }
 
