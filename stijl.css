@@ -463,11 +463,42 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 [data-r="zandloper"]::before { background: linear-gradient(180deg, #15110ecc, #15110ef0), url("../zandloper/fotos/kop.jpg") center / cover, #15110e; }
 .tel [data-r="zandloper"]::before, .tel #s-wacht[data-r="zandloper"]::before { background: radial-gradient(ellipse 80% 70% at 50% 35%, #3a2d22, transparent 75%), #15110e; }
 [data-r="zandloper"] .rtitel { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase !important; letter-spacing: 0.01em; color: #f6f1e7; }
-[data-r="zandloper"] .rtitel .r2 { box-shadow: inset 0 -0.12em 0 #c8955a; }
+[data-r="zandloper"] .rtitel .r2 { background: linear-gradient(#c8955a, #c8955a) no-repeat 0 100% / 100% 0.12em; }
 #intro[data-r="zandloper"] .rtitel { animation: rSchuif 900ms var(--veer) both; }
 @keyframes rSchuif { from { opacity: 0; transform: translateX(-8vw); } }
 
-@media (prefers-reduced-motion: reduce) { #intro[data-r] .rtitel { animation: none !important; } }
+/* Doorlopende effecten (10 dec 2026): na het binnenkomen beweegt elke titel rustig door, om de 7 à 9 seconden,
+   zolang de aankondiging (of het wachtscherm op de iPad) in beeld is. Dezelfde effecten staan in de lobby's. */
+/* Verdwaald met Kerst: een gouden glans over "Kerst". */
+:is(#intro, #s-wacht)[data-r="geospel"] .rtitel .r2 { background-size: 250% 100%; animation: kqGlans 7s ease-in-out 1.4s infinite; }
+@keyframes kqGlans { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+/* Muziek: het neonbord hapert af en toe. */
+#intro[data-r="muziek"] .rtitel { animation: rNeon 1600ms linear both, kqNeon 8s linear 1.6s infinite; }
+#s-wacht[data-r="muziek"] .rtitel { animation: kqNeon 8s linear infinite; }
+@keyframes kqNeon { 0%, 86%, 100% { opacity: 1; } 87% { opacity: 0.2; text-shadow: none; } 88% { opacity: 1; } 90% { opacity: 0.35; text-shadow: none; } 91.5% { opacity: 1; } }
+/* Pixelate: de titel valt even uiteen in blokjes en wordt weer scherp. */
+#intro[data-r="pixelate"] .rtitel { animation: rPixel 1200ms steps(6, end) both, kqPixel 8s linear 1.2s infinite; }
+#s-wacht[data-r="pixelate"] .rtitel { animation: kqPixel 8s linear infinite; }
+@keyframes kqPixel { 0%, 84%, 100% { filter: none; transform: none; } 85% { filter: blur(16px); transform: scale(1.08); animation-timing-function: steps(5, end); } 95% { filter: none; transform: none; } }
+/* Algemene kennis: een glans die over de letters trekt. */
+:is(#intro, #s-wacht)[data-r="kennis"] .rtitel :is(.r1, .r2) {
+  background: linear-gradient(105deg, var(--c) 0 40%, #fffbe9 50%, var(--c) 60% 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: kqVeeg 7s ease-in-out 1.2s infinite; }
+:is(#intro, #s-wacht)[data-r="kennis"] .rtitel .r1 { --c: #e2b45a; }
+:is(#intro, #s-wacht)[data-r="kennis"] .rtitel .r2 { --c: #f6ecd6; animation-delay: 1.5s; }
+@keyframes kqVeeg { 0%, 60% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+/* De Tijdlijn: de stempel slaat af en toe opnieuw. */
+#intro[data-r="tijdlijn"] .rtitel { animation: rStempel 700ms cubic-bezier(0.5, 0, 0.75, 0) both, kqStempel 8s 0.8s infinite; }
+#s-wacht[data-r="tijdlijn"] .rtitel { animation: kqStempel 8s infinite; }
+@keyframes kqStempel { 0%, 86%, 100% { transform: none; } 88% { transform: scale(1.07) rotate(-1.5deg); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); } 91% { transform: scale(0.98) rotate(0.3deg); } 93% { transform: none; } }
+/* Plaatjesraadsels: de stift (stiftLus, hierboven) komt en gaat. */
+#s-wacht[data-r="raadsels"] .rtitel { --stift-uit: #ffd84d; --stift-aan: #16161a; animation: stiftLus 9s var(--curve) infinite both; }
+/* De Zandloper: de koperen streep loopt leeg als zand en vult zich weer. */
+:is(#intro, #s-wacht)[data-r="zandloper"] .rtitel .r2 { animation: kqZand 9s linear 0.9s infinite; }
+@keyframes kqZand { 0% { background-size: 100% 0.12em; background-position: 100% 100%; } 80% { background-size: 0% 0.12em; background-position: 100% 100%; }
+  80.1% { background-size: 0% 0.12em; background-position: 0 100%; } 95%, 100% { background-size: 100% 0.12em; background-position: 0 100%; } }
+
+@media (prefers-reduced-motion: reduce) { :is(#intro, #s-wacht)[data-r] .rtitel, :is(#intro, #s-wacht)[data-r] .rtitel :is(.r1, .r2) { animation: none !important; } }
 [data-r="pixelate"] .teamchip, [data-r="tijdlijn"] .teamchip { color: #1b1712; }
 
 /* "Hierna: …" onder de tussenstand: de naam iets groter, in de stijl van de volgende ronde. */
