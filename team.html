@@ -62,6 +62,7 @@
 
 <section class="s" id="s-stand">
   <div class="teamchip" id="st-chip"></div>
+  <div class="prijs" id="st-prijs" aria-hidden="true"></div>
   <div class="label" id="st-label"></div>
   <div class="groot" id="st-kop">Tussenstand</div>
   <div class="lijst" id="st-lijst"></div>
@@ -75,6 +76,7 @@
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="gedeeld.js"></script>
+<script src="lib/confetti.min.js"></script>
 <script>
 (function () {
   const S = window.Spel;
@@ -190,7 +192,66 @@
     const html = rij.map((t) => `<div class="rij ${t.id === ik.id ? "wij" : ""}"><span class="plaats">${plaats(t)}</span><span class="stip" style="background:${t.kleur};color:${t.kleur}"></span><span class="nm">${S.esc(t.naam)}</span><b>${t.totaal}${staat.erbij && staat.erbij[t.id] ? ` <small style="color:var(--goud);font-size:.7em">+${staat.erbij[t.id]}</small>` : ""}</b></div>`).join("");
     if ($("st-lijst").dataset.html !== html) { $("st-lijst").innerHTML = html; $("st-lijst").dataset.html = html; }
     $("st-tekst").textContent = staat.fase === "einde" ? "Bedankt voor het meespelen en fijne feestdagen!" : "Kijk naar het grote scherm voor de volgende ronde.";
+    if (staat.fase === "einde") eindPrijs(plaats(wij), plaats(rij[rij.length - 1]), rij.length);
+    else zetPrijs(null);
     toon("s-stand");
+  }
+
+  // ---------- De finale op de iPad: iedere plaats krijgt een eigen scherm ----------
+  const BEKER = `<svg viewBox="0 0 120 140"><path d="M30 10H90V44C90 66 76 80 60 82C44 80 30 66 30 44Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><path d="M30 20H12C12 44 22 54 34 56M90 20H108C108 44 98 54 86 56" fill="none" stroke="url(#p-goud)" stroke-width="7" stroke-linecap="round"/><path d="M52 82H68V100H52Z" fill="url(#p-goud)"/><path d="M34 100H86L92 122H28Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><rect x="24" y="122" width="72" height="12" rx="3" fill="#2a1a10"/><path d="M42 18C40 36 44 56 54 70" stroke="#fffbe6" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" fill="none"/><text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#7a561b">1</text><defs><linearGradient id="p-goud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="0.4" stop-color="#e9c46a"/><stop offset="0.7" stop-color="#b8862f"/><stop offset="1" stop-color="#f3d58a"/></linearGradient></defs></svg>`;
+  const medaille = (n, a, b, c) => `<svg viewBox="0 0 120 150"><path d="M38 0H58L66 58H46Z" fill="#c8102e"/><path d="M62 0H82L74 58H54Z" fill="#1f5fae"/><circle cx="60" cy="100" r="44" fill="url(#p-m${n})" stroke="${c}" stroke-width="3"/><circle cx="60" cy="100" r="34" fill="none" stroke="${c}" stroke-opacity="0.6" stroke-width="2"/><text x="60" y="117" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="${c}">${n}</text><path d="M30 84C34 72 44 64 54 62" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round" fill="none"/><defs><linearGradient id="p-m${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs></svg>`;
+  const LEPEL = `<svg viewBox="0 0 120 150"><g transform="rotate(-30 60 75)"><ellipse cx="60" cy="38" rx="22" ry="30" fill="#c08a52" stroke="#7a5230" stroke-width="2"/><ellipse cx="60" cy="38" rx="14" ry="21" fill="#a8743f"/><rect x="55" y="64" width="10" height="80" rx="5" fill="#c08a52" stroke="#7a5230" stroke-width="2"/><path d="M50 24C48 32 49 42 52 48" stroke="#f3d3a8" stroke-width="3" stroke-linecap="round" fill="none"/></g></svg>`;
+  const ROZET = `<svg viewBox="0 0 120 150"><path d="M44 70L30 146L50 134L58 150L64 74ZM76 70L90 146L70 134L62 150L56 74Z" fill="#c8102e"/><g fill="url(#p-roz)">${Array.from({ length: 16 }, (_, i) => `<ellipse cx="60" cy="30" rx="11" ry="24" transform="rotate(${i * 22.5} 60 60)"/>`).join("")}</g><circle cx="60" cy="60" r="24" fill="#fbf3e4" stroke="#c9a24f" stroke-width="3"/><defs><linearGradient id="p-roz" x1="0" x2="1"><stop offset="0" stop-color="#7a1424"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs></svg>`;
+  let prijsNu = null, feestKlok = null;
+  function zetPrijs(soort, beeld = "") {
+    if (prijsNu === soort) return;
+    prijsNu = soort;
+    if (soort) document.body.dataset.prijs = soort; else delete document.body.dataset.prijs;
+    $("st-prijs").innerHTML = beeld;
+    clearInterval(feestKlok);
+    const conf = window.confetti;
+    if (!conf || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (soort === "goud") {
+      const schiet = () => {
+        conf({ particleCount: 120, spread: 100, startVelocity: 50, origin: { x: 0.5, y: 0.35 }, colors: ["#f2c26b", "#fff3c4", "#ffd84d", "#ffffff", "#c8102e"] });
+        setTimeout(() => { conf({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.8 }, colors: ["#f2c26b", "#fff3c4"] }); conf({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.8 }, colors: ["#f2c26b", "#fff3c4"] }); }, 300);
+      };
+      schiet(); feestKlok = setInterval(schiet, 6000);
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+    } else if (soort === "zilver" || soort === "brons") {
+      const k = soort === "zilver" ? ["#e6e9ee", "#b9c0c8", "#ffffff"] : ["#e0a06a", "#b06d34", "#ffe0c0"];
+      conf({ particleCount: 70, spread: 80, startVelocity: 38, origin: { x: 0.5, y: 0.35 }, colors: k });
+    } else if (soort === "poedel") {
+      conf({ particleCount: 40, spread: 50, startVelocity: 22, origin: { x: 0.5, y: 0.3 }, colors: ["#c08a52", "#f3d3a8", "#ffffff"], scalar: 1.3, gravity: 1.4 });
+    }
+  }
+  function eindPrijs(p, laatste, aantal) {
+    if (p === 1) {
+      zetPrijs("goud", BEKER);
+      $("st-label").textContent = "Winnaar van de grote Kerstquiz 2026";
+      $("st-kop").textContent = "Kampioen!";
+      $("st-tekst").textContent = "Jullie zijn de slimste van Leeff en Gift Stories. Proost, en fijne feestdagen!";
+    } else if (p === laatste && aantal > 3) {
+      zetPrijs("poedel", LEPEL);
+      $("st-label").textContent = `Plek ${p} · de poedelprijs`;
+      $("st-kop").textContent = "De houten lepel";
+      $("st-tekst").textContent = "Iemand moet hem winnen, en dit jaar zijn jullie het. Wel de meeste kerstsfeer, toch? Fijne feestdagen!";
+    } else if (p === 2) {
+      zetPrijs("zilver", medaille(2, "#ffffff", "#9aa3ad", "#5d6670"));
+      $("st-label").textContent = "Tweede plaats";
+      $("st-kop").textContent = "Zilver!";
+      $("st-tekst").textContent = "Op een haar na. Volgend jaar is die beker van jullie. Fijne feestdagen!";
+    } else if (p === 3) {
+      zetPrijs("brons", medaille(3, "#ffd9b0", "#a8652e", "#6e3d14"));
+      $("st-label").textContent = "Derde plaats";
+      $("st-kop").textContent = "Brons!";
+      $("st-tekst").textContent = "Op het podium, en dat telt. Fijne feestdagen!";
+    } else {
+      zetPrijs("eervol", ROZET);
+      $("st-label").textContent = `Plek ${p}`;
+      $("st-kop").textContent = "Eervolle vermelding";
+      $("st-tekst").textContent = "Geen podium, wel een topavond. Bedankt voor het meespelen en fijne feestdagen!";
+    }
   }
 
   // Verbindingsstatus
