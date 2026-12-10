@@ -624,3 +624,19 @@ body[data-prijs="eervol"] { background: radial-gradient(ellipse at 50% 18%, #5a1
 .danser .kop .muts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } /* zelfde kader als de kop, de muts steekt erboven uit */
 .danser:nth-child(2) .dans, .danser:nth-child(2) .arm, .danser:nth-child(2) .been { animation-delay: -0.23s; }
 @media (prefers-reduced-motion: reduce) { #einde.klaar .danser { animation: none; transform: translateX(calc(4vw + var(--i) * 16vh)); } .danser .dans, .danser .arm, .danser .been, .danser .kop { animation: none !important; } }
+
+/* Het programma in de lobby (10 dec 2026): elke rondenaam beweegt al net als op zijn eigen aankondiging,
+   kleiner en om de beurt, zodat er steeds ergens in de lijst iets gebeurt. */
+#programma .rnaam { justify-self: start; }
+#programma .rnaam[data-r="geospel"] { padding-right: 0.1em; background: linear-gradient(100deg, #fff1d6 0 35%, #f0c27b 45%, #b8862f 55%, #fff1d6 65% 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: kqGlans 7s ease-in-out 0.4s infinite; }
+#programma .rnaam[data-r="muziek"] { animation: kqNeon 8s linear 1.2s infinite; }
+#programma .rnaam[data-r="pixelate"] { display: inline-block; animation: progPixel 8s linear 2.6s infinite; }
+@keyframes progPixel { 0%, 84%, 100% { filter: none; transform: none; } 85% { filter: blur(6px); transform: scale(1.12); animation-timing-function: steps(5, end); } 95% { filter: none; transform: none; } }
+#programma .rnaam[data-r="kennis"] { background: linear-gradient(105deg, #e2b45a 0 40%, #fffbe9 50%, #e2b45a 60% 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: kqVeeg 7s ease-in-out 3.4s infinite; }
+#programma .rnaam[data-r="tijdlijn"] { display: inline-block; transform-origin: 0 60%; animation: kqStempel 8s 4.8s infinite; }
+#programma .rnaam[data-r="raadsels"] { --stift-uit: #ffd84d; --stift-aan: #16161a; background: linear-gradient(#ffd84d, #ffd84d) no-repeat 0 0 / 100% 100%;
+  animation: stiftLus 9s var(--curve) 5.6s infinite backwards; }
+#programma .rnaam[data-r="zandloper"] { padding-bottom: 0.08em; background: linear-gradient(#c8955a, #c8955a) no-repeat 0 100% / 100% 0.12em; animation: kqZand 9s linear 6.4s infinite; }
+@media (prefers-reduced-motion: reduce) { #programma .rnaam { animation: none !important; } }
