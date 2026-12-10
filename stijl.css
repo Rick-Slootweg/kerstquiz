@@ -621,6 +621,6 @@ body[data-prijs="eervol"] { background: radial-gradient(ellipse at 50% 18%, #5a1
 .danser .kop { position: absolute; left: 50%; top: 0; width: 12vh; height: 12vh; margin-left: -6vh; animation: knik 0.92s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes knik { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 .danser .kop img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 0.4vh #fbf3e4, 0 1vh 2vh #0009; }
-.danser .kop .muts { position: absolute; width: 90%; height: auto; aspect-ratio: 120 / 100; left: 2%; top: -48%; transform: rotate(-14deg); }
+.danser .kop .muts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } /* zelfde kader als de kop, de muts steekt erboven uit */
 .danser:nth-child(2) .dans, .danser:nth-child(2) .arm, .danser:nth-child(2) .been { animation-delay: -0.23s; }
 @media (prefers-reduced-motion: reduce) { #einde.klaar .danser { animation: none; transform: translateX(calc(4vw + var(--i) * 16vh)); } .danser .dans, .danser .arm, .danser .been, .danser .kop { animation: none !important; } }
