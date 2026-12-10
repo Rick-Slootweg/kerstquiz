@@ -503,3 +503,32 @@ body { background: radial-gradient(ellipse at 50% 0%, #491322, transparent 70%),
 
 /* "Hierna: …" onder de tussenstand: de naam iets groter, in de stijl van de volgende ronde. */
 #tussen-hint .rnaam { display: inline-block; margin-left: 0.25em; font-size: 1.35em; vertical-align: -0.08em; }
+
+/* Champagne bij de winnaar (10 dec 2026): twee flessen komen onderin omhoog, schudden, de kurken knallen eraf
+   en het schuim spuit over het scherm. Daarna blijven er belletjes opstijgen zolang de winnaar in beeld is. */
+#einde > * { position: relative; z-index: 1; }
+#einde > .bubbels, #einde > .champagne { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+#einde > .champagne { z-index: 0; overflow: hidden; } /* achter de tekst: het schuim spuit langs de naam, niet eroverheen */
+.fles { position: absolute; bottom: -9vh; width: 15vh; height: 56vh; opacity: 0; }
+.fles svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.5vh 3vh #0009); }
+.fles.links { left: 3vw; --r: 26deg; transform-origin: 50% 100%; }
+.fles.rechts { right: 3vw; --r: -26deg; transform-origin: 50% 100%; }
+.knal .fles { opacity: 1; animation: flesOp 750ms var(--veer) both, flesSchud 110ms ease-in-out 750ms 5 alternate; }
+.plop .fles { animation: flesOp 750ms var(--veer) both, flesTerug 500ms var(--veer) both; }
+@keyframes flesOp { from { transform: translateY(70vh) rotate(var(--r)); } to { transform: rotate(var(--r)); } }
+@keyframes flesSchud { from { transform: rotate(calc(var(--r) - 4deg)); } to { transform: rotate(calc(var(--r) + 4deg)); } }
+@keyframes flesTerug { from { transform: rotate(calc(var(--r) * 1.25)); } to { transform: rotate(var(--r)); } }
+.kurk { transform-box: fill-box; transform-origin: 50% 100%; }
+.plop .kurk { animation: kurk 1100ms cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+@keyframes kurk { to { transform: translateY(-120vh) rotate(720deg); } }
+.bubbels { overflow: hidden; opacity: 0; transition: opacity 1.5s; }
+.klaar > .bubbels { opacity: 1; }
+.bubbels i { position: absolute; left: var(--x); bottom: -30px; width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fffbea 0 18%, #f7e7b455 40%, #f2c26b22 70%); box-shadow: inset 0 0 0 1.5px #f7e7b499;
+  animation: bubbel var(--d) linear var(--v) infinite; }
+@keyframes bubbel { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 0.85; } 50% { transform: translate(var(--w), -55vh); } 90% { opacity: 0.6; } 100% { transform: translate(0, -112vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fles, .knal .fles, .plop .fles, .plop .kurk, .bubbels i { animation: none !important; } .plop .kurk { opacity: 0; } .knal .fles { transform: rotate(var(--r)); } .bubbels { display: none; } }
+.schuim { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; }
+.plop .schuim { animation: schuim 2800ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes schuim { 0% { transform: scale(0.4, 0); opacity: 1; } 12% { transform: scale(1, 1.05); opacity: 1; } 55% { transform: scale(0.9, 0.85); opacity: 0.9; } 100% { transform: scale(0.5, 0.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .plop .schuim { animation: none !important; } }
