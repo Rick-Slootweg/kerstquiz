@@ -34,6 +34,10 @@
         <input class="speler" maxlength="20" placeholder="Speler 6" autocomplete="off" aria-label="Speler 6" hidden>
       </div>
       <button type="button" class="extra" id="extra">+ nog een speler</button>
+      <div id="fotoblok" hidden>
+        <input type="file" id="foto" accept="image/*">
+        <label for="foto" class="fotoknop"><img id="foto-beeld" alt="" hidden><span><b id="foto-tekst">Teamfoto maken of kiezen</b><small>Mag, hoeft niet. Dans mee bij de uitslag! De foto is alleen op het grote scherm te zien.</small></span></label>
+      </div>
       <button class="knop vol" id="meld-knop">Meedoen</button>
     </form>
     <p class="fout" id="meld-fout"></p>
@@ -94,8 +98,41 @@
     if (m.type === "vol" && ik && m.id === ik.id) { localStorage.removeItem(OPSLAG); ik = null; $("meld-fout").textContent = "Het spel zit vol. Doe mee met een ander team."; teken(); }
     if (m.type !== "staat") return;
     staat = m; gezienOp = Date.now();
+    if (m.titel) eigenTitel(m.titel);
+    $("fotoblok").hidden = !m.teamfoto;
+    stuurFoto();
     if (ik && !m.teams.find((t) => t.id === ik.id)) meld();
     teken();
+  }
+  // Teamfoto (alleen bij een zelfgemaakte quiz): klein en vierkant, rechtstreeks naar het grote scherm.
+  // Heeft het grote scherm hem nog niet, dan gaat hij bij het volgende bericht opnieuw mee.
+  let fotoNieuw = null, fotoTijd = 0;
+  function toonFoto(u) { $("foto-beeld").hidden = !u; if (u) $("foto-beeld").src = u; $("foto-tekst").textContent = u ? "Andere foto kiezen" : "Teamfoto maken of kiezen"; }
+  function stuurFoto() {
+    const wij = ik && ik.foto && staat.teamfoto && staat.teams.find((t) => t.id === ik.id);
+    if (!wij || wij.foto === ik.foto.length || Date.now() - fotoTijd < 4000) return;
+    fotoTijd = Date.now(); verb.stuur({ type: "foto", id: ik.id, foto: ik.foto });
+  }
+  $("foto").onchange = async () => {
+    const f = $("foto").files[0]; if (!f) return;
+    const u = URL.createObjectURL(f), img = new Image();
+    try {
+      img.src = u; await img.decode();
+      const z = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 360;
+      // Bij een staande foto zitten de gezichten meestal iets boven het midden.
+      c.getContext("2d").drawImage(img, (img.naturalWidth - z) / 2, (img.naturalHeight - z) * 0.35, z, z, 0, 0, 360, 360);
+      fotoNieuw = c.toDataURL("image/jpeg", 0.8); toonFoto(fotoNieuw); $("meld-fout").textContent = "";
+    } catch { $("meld-fout").textContent = "Deze foto kan niet worden geopend. Probeer een andere."; }
+    URL.revokeObjectURL(u);
+  };
+  // Een zelfgemaakte kerstquiz (deelversie) heeft een eigen naam.
+  let naamQuiz = "De grote Kerstquiz 2026";
+  function eigenTitel(t) {
+    const voor = String(t.voor || "").slice(0, 40), groot = String(t.groot || "Kerstquiz").slice(0, 20);
+    naamQuiz = ["De grote", voor, groot].filter(Boolean).join(" ");
+    document.title = naamQuiz;
+    const el = document.querySelector("#s-meld .lichtkrant .titel"), html = `<span class="voor">De grote ${S.esc(voor)}</span>${S.esc(groot)}`;
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; el.style.fontSize = Math.min(1, 10.5 / Math.max(groot.length, (voor.length + 9) * 0.36)) + "em"; }
   }
   function meld() { verb.stuur({ type: "meld", id: ik.id, naam: ik.naam, spelers: ik.spelers }); }
   if (ik) meld(); else verb.stuur({ type: "vraag" });
@@ -106,7 +143,8 @@
     const spelers = [...document.querySelectorAll(".speler")].map((x) => x.value.trim()).filter(Boolean);
     if (!naam || !spelers.length) return;
     if (!ik && staat && staat.teams.some((t) => t.naam.toLowerCase() === naam.toLowerCase())) { $("meld-fout").textContent = "Die teamnaam is al gekozen."; return; }
-    ik = Object.assign(ik || { id: S.id() }, { naam: ik ? ik.naam : naam, spelers });
+    ik = Object.assign(ik || { id: S.id() }, { naam: ik ? ik.naam : naam, spelers }, fotoNieuw ? { foto: fotoNieuw } : {});
+    fotoTijd = 0;
     localStorage.setItem(OPSLAG, JSON.stringify(ik));
     aanpassen = false;
     meld(); teken();
@@ -122,7 +160,7 @@
     aanpassen = true;
     $("naam").value = ik.naam; $("naam").disabled = true;
     document.querySelectorAll(".speler").forEach((x, i) => { x.value = ik.spelers[i] || ""; if (x.value) x.hidden = false; });
-    teller();
+    teller(); toonFoto(ik.foto);
     $("meld-knop").textContent = "Opslaan";
     teken();
   };
@@ -178,7 +216,7 @@
     rondeNu = null; $("s-ronde").innerHTML = "";
     // Finale: pas de stand laten zien als het grote scherm de winnaar heeft onthuld.
     if (staat.fase === "einde" && !staat.eindeKlaar) {
-      $("st-label").textContent = "De grote Kerstquiz 2026";
+      $("st-label").textContent = naamQuiz;
       $("st-kop").textContent = "De finale";
       $("st-lijst").innerHTML = ""; $("st-lijst").dataset.html = "";
       $("st-tekst").textContent = "Kijk naar het grote scherm: de eindstand wordt onthuld, van de laatste plaats naar de winnaar.";
@@ -187,7 +225,7 @@
     // Tussenstand of einde
     const rij = [...staat.teams].sort((a, b) => b.totaal - a.totaal);
     const plaats = (t) => rij.findIndex((y) => y.totaal === t.totaal) + 1;
-    $("st-label").textContent = staat.fase === "einde" ? "De grote Kerstquiz 2026" : `Na ronde ${staat.nr} van ${staat.aantal}`;
+    $("st-label").textContent = staat.fase === "einde" ? naamQuiz : `Na ronde ${staat.nr} van ${staat.aantal}`;
     $("st-kop").textContent = staat.fase === "einde" ? (plaats(wij) === 1 ? "Gewonnen!" : "Eindstand") : "Tussenstand";
     const html = rij.map((t) => `<div class="rij ${t.id === ik.id ? "wij" : ""}"><span class="plaats">${plaats(t)}</span><span class="stip" style="background:${t.kleur};color:${t.kleur}"></span><span class="nm">${S.esc(t.naam)}</span><b>${t.totaal}${staat.erbij && staat.erbij[t.id] ? ` <small style="color:var(--goud);font-size:.7em">+${staat.erbij[t.id]}</small>` : ""}</b></div>`).join("");
     if ($("st-lijst").dataset.html !== html) { $("st-lijst").innerHTML = html; $("st-lijst").dataset.html = html; }
@@ -227,7 +265,7 @@
   }
   function eindPrijs(p, laatste, aantal) {
     const zet = (soort, beeld, label, kop, tekst) => { zetPrijs(soort, beeld); $("st-label").textContent = label; $("st-kop").textContent = kop; $("st-tekst").textContent = tekst; };
-    if (p === 1) zet("goud", BEKER, "Winnaar van de grote Kerstquiz 2026", "Kampioen!",
+    if (p === 1) zet("goud", BEKER, "Winnaar van d" + naamQuiz.slice(1), "Kampioen!",
       "Tot de volgende kerstquiz mogen jullie het overal ongevraagd vertellen. Doe dat vooral. Fijne feestdagen!");
     else if (p === laatste && aantal > 3) zet("knipoog", KERSTBAL, `Plek ${p}`, "Iemand moet de laatste zijn",
       "En jullie waren zo vriendelijk om dat op jullie te nemen. Namens alle andere teams: dank jullie wel! Fijne feestdagen!");
