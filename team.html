@@ -35,8 +35,9 @@
       </div>
       <button type="button" class="extra" id="extra">+ nog een speler</button>
       <div id="fotoblok" hidden>
-        <input type="file" id="foto" accept="image/*">
-        <label for="foto" class="fotoknop"><img id="foto-beeld" alt="" hidden><span><b id="foto-tekst">Teamfoto maken of kiezen</b><small>Mag, hoeft niet. Dans mee bij de uitslag! De foto is alleen op het grote scherm te zien.</small></span></label>
+        <div class="fotokop"><img id="foto-beeld" alt="Jullie teamfoto" hidden><span><b>Teamfoto</b><small>Mag, hoeft niet. Jullie dansen ermee bij de uitslag. De foto is alleen op het grote scherm te zien.</small></span></div>
+        <input type="file" id="foto-maak" accept="image/*" capture="user"><input type="file" id="foto-kies" accept="image/*">
+        <div class="fotoknoppen"><label for="foto-maak">Foto maken</label><label for="foto-kies">Uit je galerij</label></div>
       </div>
       <button class="knop vol" id="meld-knop">Meedoen</button>
     </form>
@@ -107,14 +108,15 @@
   // Teamfoto (alleen bij een zelfgemaakte quiz): klein en vierkant, rechtstreeks naar het grote scherm.
   // Heeft het grote scherm hem nog niet, dan gaat hij bij het volgende bericht opnieuw mee.
   let fotoNieuw = null, fotoTijd = 0;
-  function toonFoto(u) { $("foto-beeld").hidden = !u; if (u) $("foto-beeld").src = u; $("foto-tekst").textContent = u ? "Andere foto kiezen" : "Teamfoto maken of kiezen"; }
+  function toonFoto(u) { $("foto-beeld").hidden = !u; if (u) $("foto-beeld").src = u; }
   function stuurFoto() {
     const wij = ik && ik.foto && staat.teamfoto && staat.teams.find((t) => t.id === ik.id);
     if (!wij || wij.foto === ik.foto.length || Date.now() - fotoTijd < 4000) return;
     fotoTijd = Date.now(); verb.stuur({ type: "foto", id: ik.id, foto: ik.foto });
   }
-  $("foto").onchange = async () => {
-    const f = $("foto").files[0]; if (!f) return;
+  // Twee knoppen: "maken" opent meteen de camera, want sommige telefoons bieden bij "kiezen" alleen de galerij aan.
+  $("foto-maak").onchange = $("foto-kies").onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
     const u = URL.createObjectURL(f), img = new Image();
     try {
       img.src = u; await img.decode();

@@ -642,10 +642,14 @@ body[data-prijs="eervol"] { background: radial-gradient(ellipse at 50% 18%, #5a1
 @media (prefers-reduced-motion: reduce) { #programma .rnaam { animation: none !important; } }
 
 /* Teamfoto bij het aanmelden (zelfgemaakte quiz). */
-#fotoblok input { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
-.tel .fotoknop { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border: 2px dashed var(--goud); border-radius: 14px; cursor: pointer; }
-.fotoknop img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
-.fotoknop img[hidden] { display: none; }
-.fotoknop b { display: block; color: var(--goud-licht); font-size: 1.05rem; }
-.fotoknop small { display: block; margin-top: 3px; font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
-#foto:focus-visible + .fotoknop { outline: 3px solid var(--goud-licht); outline-offset: 2px; }
+#fotoblok { position: relative; }
+#fotoblok[hidden] { display: none; }
+#fotoblok input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
+.fotokop { display: flex; align-items: center; gap: 14px; }
+.fotokop img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--goud); }
+.fotokop img[hidden] { display: none; }
+.fotokop b { font-size: 0.95rem; color: var(--ivoor); }
+.fotokop small { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 500; line-height: 1.4; color: var(--zacht); }
+.fotoknoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.tel .fotoknoppen label { display: grid; place-items: center; min-height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--goud); color: var(--goud-licht); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+#foto-maak:focus-visible ~ .fotoknoppen label[for="foto-maak"], #foto-kies:focus-visible ~ .fotoknoppen label[for="foto-kies"] { outline: 3px solid var(--goud-licht); outline-offset: 2px; }
