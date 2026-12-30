@@ -1,0 +1,28 @@
+/* De rondes op de telefoon in de bierkleuren. team.html zet dit erin als de quiz thema "bier" heeft. */
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap");
+html[data-bier="kennis"] body { --nacht: #232a6b; --nacht-diep: #232a6b; --goud: #ffb627; --ivoor: #fff3e0; --inkt: #1b2056; --zacht: #c3c8f0; --letter: "Bricolage Grotesque", sans-serif; --titel: var(--letter); --decor: none; background: #232a6b; }
+html[data-bier="raadsels"] body { --nacht: #0b0b0b; --nacht-diep: #0b0b0b; --goud: #ffe14a; --ivoor: #fff; --inkt: #0b0b0b; --zacht: #b5b5b5; --letter: "Bricolage Grotesque", sans-serif; --titel: Anton, Impact, sans-serif; --decor: none; background: #0b0b0b; }
+html[data-bier="kennis"] .knoppen.mk button { background: #323a86; }
+html[data-bier="kennis"] .knoppen.mk button b { color: #1b2056; background: #ff6b4a; }
+html[data-bier="kennis"] .knoppen.mk button:nth-child(2) b { background: #ffb627; }
+html[data-bier="kennis"] .knoppen.mk button:nth-child(3) b { background: #ffc9bd; }
+html[data-bier="kennis"] .knoppen.mk button:nth-child(4) b { background: #22c3a8; }
+html[data-bier="kennis"] .knoppen.mk button.aan { background: #ffb627; color: #1b2056; }
+html[data-bier="kennis"] .knoppen.mk button.aan b { background: #1b2056; color: #ffb627; }
+html[data-bier="raadsels"] .knoppen.mk button b { background: #ffe14a; color: #0b0b0b; }
+html[data-bier="raadsels"] .knoppen.mk button.aan b { background: #0b0b0b; color: #ffe14a; }
+html[data-bier="bluf"] { --hout: #cf3420; --vlak: #a82615; --rand: #a82615; --tekst: #fff1d0; --zacht: #fff1d0; --amber: #ffb21f; --vilt: #fff1d0; --inkt: #2a1206; --kop: "Bowlby One", Impact, sans-serif; }
+html[data-bier="bluf"] body { background: #cf3420; }
+html[data-bier="bluf"] .tel input { background: #fff1d0; color: #2a1206; -webkit-text-fill-color: #2a1206; }
+html[data-bier="bluf"] .tel input::placeholder { color: #8a4a35; -webkit-text-fill-color: #8a4a35; }
+html[data-bier="bluf"] .knop:disabled { background: none; box-shadow: inset 0 0 0 2px #fff1d099; color: #fff1d0; }
+html[data-bier="bluf"] .optie:disabled:not(.gekozen) { opacity: 1; background: #a82615; color: #fff1d0; }
+html[data-bier="bluf"] .tmeld, html[data-bier="bluf"] .fout { color: #fff1d0; }
+html[data-bier="bluf"] .gat { border-color: #ffb21f; }
+html[data-bier="bluf"] .optie { border-radius: 8px; }
+html[data-bier="muziek"] body { --nacht: #ff9ecb; --nacht-diep: #ff9ecb; --goud: #2a0a3c; --ivoor: #2a0a3c; --inkt: #fff; --zacht: #5a2a6b; --letter: "Bricolage Grotesque", sans-serif; --titel: var(--letter); --decor: none; background: #ff9ecb; }
+html[data-bier="muziek"] .tel .knop:not(.omlijnd) { color: #fff; }
+html[data-bier="muziek"] .tel input { background: #fff; border-color: #2a0a3c; color: #2a0a3c; -webkit-text-fill-color: #2a0a3c; }
+html[data-bier="muziek"] .tel input::placeholder { color: #7a5a86; -webkit-text-fill-color: #7a5a86; opacity: 1; }
+html[data-bier="muziek"] .tel .groot.goed { color: #0f5c33; }
+html[data-bier="muziek"] .tel .groot.fout { color: #a3150c; }

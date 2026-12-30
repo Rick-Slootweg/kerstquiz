@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a050b">
 <title>De grote Leeff × Gift Stories Kerstquiz</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Bungee&family=Press+Start+2P&family=Libre+Caslon+Text:wght@700&family=UnifrakturMaguntia&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Bungee&family=Alfa+Slab+One&family=Press+Start+2P&family=Libre+Caslon+Text:wght@700&family=UnifrakturMaguntia&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="stijl.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icoon-180.png">
@@ -20,12 +20,16 @@
 <section class="s" id="s-meld">
   <div class="midden">
     <h1 class="lichtkrant"><span class="titel"><span class="voor">De grote Leeff <b>×</b> Gift Stories</span>Kerstquiz</span></h1>
-    <p class="uitleg">Eén telefoon per team. Deze telefoon blijft de hele quiz jullie teamtelefoon, <b>door alle rondes heen</b>.</p>
+    <p class="uitleg" id="m-uitleg">Eén telefoon per team. Deze telefoon blijft de hele quiz jullie teamtelefoon, <b>door alle rondes heen</b>.</p>
+    <div id="vorm" role="group" aria-label="Hoe doe je mee?" hidden>
+      <button type="button" data-v="alleen" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="24" cy="12" r="8"/><path d="M10 40v-4a14 14 0 0 1 28 0v4z"/></svg>Ik speel alleen</button>
+      <button type="button" data-v="team" aria-pressed="false"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="16" cy="13" r="7"/><circle cx="33" cy="13" r="7"/><path d="M3 40v-4a13 13 0 0 1 21-10 13 13 0 0 1 21 10v4z"/></svg>Wij zijn een team</button>
+    </div>
     <form id="meld-form">
       <label for="naam">Teamnaam <span class="nodig">(verplicht)</span><span class="teller" id="teller">0/16</span></label>
       <input id="naam" maxlength="16" autocomplete="off" required>
-      <label for="speler1" style="margin-top:6px">Wie zitten er in het team? <span class="nodig">(minstens één naam)</span></label>
-      <div id="spelers">
+      <label for="speler1" class="alsteam" style="margin-top:6px">Wie zitten er in het team? <span class="nodig">(minstens één naam)</span></label>
+      <div id="spelers" class="alsteam">
         <input class="speler" id="speler1" maxlength="20" placeholder="Speler 1" autocomplete="off" required aria-label="Speler 1">
         <input class="speler" maxlength="20" placeholder="Speler 2" autocomplete="off" aria-label="Speler 2">
         <input class="speler" maxlength="20" placeholder="Speler 3" autocomplete="off" aria-label="Speler 3">
@@ -33,7 +37,7 @@
         <input class="speler" maxlength="20" placeholder="Speler 5" autocomplete="off" aria-label="Speler 5" hidden>
         <input class="speler" maxlength="20" placeholder="Speler 6" autocomplete="off" aria-label="Speler 6" hidden>
       </div>
-      <button type="button" class="extra" id="extra">+ nog een speler</button>
+      <button type="button" class="extra alsteam" id="extra">+ nog een speler</button>
       <div id="fotoblok" hidden>
         <div class="fotokop"><img id="foto-beeld" alt="Jullie teamfoto" hidden><span><b>Teamfoto</b></span></div>
         <input type="file" id="foto-maak" accept="image/*" capture="user"><input type="file" id="foto-kies" accept="image/*">
@@ -81,6 +85,7 @@
 <script src="config.js"></script>
 <script src="lib/supabase.min.js"></script>
 <script src="gedeeld.js"></script>
+<script src="alleen.js"></script>
 <script src="lib/confetti.min.js"></script>
 <script>
 (function () {
@@ -99,7 +104,9 @@
     if (m.type === "vol" && ik && m.id === ik.id) { localStorage.removeItem(OPSLAG); ik = null; $("meld-fout").textContent = "Het spel zit vol. Doe mee met een ander team."; teken(); }
     if (m.type !== "staat") return;
     staat = m; gezienOp = Date.now();
+    if (m.thema === "bier") zetBier();
     if (m.titel) eigenTitel(m.titel);
+    if (m.kiesvorm) toonVorm();
     $("fotoblok").hidden = !m.teamfoto;
     stuurFoto();
     if (ik && !m.teams.find((t) => t.id === ik.id)) meld();
@@ -129,6 +136,35 @@
   };
   // Een zelfgemaakte kerstquiz (deelversie) heeft een eigen naam.
   let naamQuiz = "De grote Kerstquiz 2026";
+  // Bieraankleding: het grote scherm bepaalt het, de QR-code zegt het alvast zodat er geen kerst in beeld flitst.
+  let bier = false;
+  function zetBier() {
+    if (bier) return;
+    bier = true;
+    document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="bier.css">');
+    document.title = "De grote quiz";
+    document.querySelector("#s-meld .lichtkrant .titel").innerHTML = '<span class="voor">De grote</span>Quiz';
+  }
+  if (new URLSearchParams(location.search).get("t") === "bier") zetBier();
+  // Individueel spelen: alleen je eigen naam invullen, en "je" in plaats van "jullie".
+  let alleen = false;
+  function zetAlleen(ja) {
+    if (alleen === ja) return;
+    alleen = ja; window.Alleen.zet(document, ja); $("speler1").required = !ja;
+    try { const d = $("s-ronde").querySelector("iframe"); if (d) window.Alleen.zet(d.contentDocument, ja); } catch {}
+  }
+  // Wie de code scant kiest eerst: alleen of als team. Pas daarna komen de velden. Een ouder groot scherm kent dit niet en krijgt gewoon teams.
+  let vorm = null;
+  function toonVorm() { if (!$("vorm").hidden) return; $("vorm").hidden = false; if (!ik) kiesVorm(null); }
+  function kiesVorm(v) {
+    vorm = v; zetAlleen(v === "alleen");
+    $("meld-form").hidden = $("m-uitleg").hidden = !v; $("meld-fout").textContent = "";
+    $("vorm").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+  }
+  $("vorm").querySelectorAll("button").forEach((b) => (b.onclick = () => { kiesVorm(b.dataset.v); if (!$("naam").disabled) $("naam").focus(); }));
+  if (ik && ik.alleen) kiesVorm("alleen"); else if (ik) kiesVorm("team");
+  if (new URLSearchParams(location.search).get("v") === "1") toonVorm();
+  const groet = (t) => (bier ? t.replace("kerstquiz", "quiz").replace("Fijne feestdagen!", "Proost!").replace(" en fijne feestdagen!", ". Proost!") : t);
   function eigenTitel(t) {
     const voor = String(t.voor || "").slice(0, 40), groot = String(t.groot || "Kerstquiz").slice(0, 20);
     naamQuiz = ["De grote", voor, groot].filter(Boolean).join(" ");
@@ -136,16 +172,16 @@
     const el = document.querySelector("#s-meld .lichtkrant .titel"), html = `<span class="voor">De grote ${S.esc(voor)}</span>${S.esc(groot)}`;
     if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; el.style.fontSize = Math.min(1, 10.5 / Math.max(groot.length, (voor.length + 9) * 0.36)) + "em"; }
   }
-  function meld() { verb.stuur({ type: "meld", id: ik.id, naam: ik.naam, spelers: ik.spelers }); }
+  function meld() { verb.stuur({ type: "meld", id: ik.id, naam: ik.naam, spelers: ik.spelers, alleen: !!ik.alleen }); }
   if (ik) meld(); else verb.stuur({ type: "vraag" });
 
   $("meld-form").onsubmit = (e) => {
     e.preventDefault();
     const naam = $("naam").value.trim();
     const spelers = [...document.querySelectorAll(".speler")].map((x) => x.value.trim()).filter(Boolean);
-    if (!naam || !spelers.length) return;
+    if (!naam || (!spelers.length && !alleen)) return;
     if (!ik && staat && staat.teams.some((t) => t.naam.toLowerCase() === naam.toLowerCase())) { $("meld-fout").textContent = "Die teamnaam is al gekozen."; return; }
-    ik = Object.assign(ik || { id: S.id() }, { naam: ik ? ik.naam : naam, spelers }, fotoNieuw ? { foto: fotoNieuw } : {});
+    ik = Object.assign(ik || { id: S.id() }, { naam: ik ? ik.naam : naam, spelers: alleen ? [] : spelers, alleen }, fotoNieuw ? { foto: fotoNieuw } : {});
     fotoTijd = 0;
     localStorage.setItem(OPSLAG, JSON.stringify(ik));
     aanpassen = false;
@@ -179,7 +215,7 @@
       $("w-label").textContent = "Jullie doen mee";
       $("w-naam").textContent = ik.naam;
       $("w-naam").style.color = (wij && wij.kleur) || "";
-      $("w-spelers").textContent = (ik.spelers || []).join(" · ");
+      $("w-spelers").textContent = alleen ? "" : (ik.spelers || []).join(" · ");
       $("w-tekst").textContent = wij ? "Jullie staan op het grote scherm. De quiz begint zo." : "Even verbinden met het grote scherm…";
       $("aanpassen").hidden = !(staat && staat.fase === "lobby");
       rondeNu = null; $("s-ronde").innerHTML = "";
@@ -207,7 +243,13 @@
         u.searchParams.set("kq", kamer);
         u.searchParams.set("ik", JSON.stringify({ id: ik.id, naam: ik.naam, spelers: ik.spelers, kleur: wij.kleur }));
         $("s-ronde").innerHTML = "";
-        const f = document.createElement("iframe");
+        const f = document.createElement("iframe"), soort = staat.ronde.id;
+        // Bierkleuren ook binnen de ronde; kan alleen als die pagina op hetzelfde adres staat.
+        if (bier) f.addEventListener("load", () => { try {
+          const d = f.contentDocument; d.documentElement.dataset.bier = soort;
+          d.head.appendChild(Object.assign(d.createElement("link"), { rel: "stylesheet", href: new URL("bier-tel.css", location.href).href }));
+        } catch {} });
+        f.addEventListener("load", () => { if (alleen) try { window.Alleen.aan(f.contentDocument); } catch {} });
         f.src = u.toString();
         f.allow = "vibrate; autoplay";
         $("s-ronde").appendChild(f);
@@ -231,7 +273,7 @@
     $("st-kop").textContent = staat.fase === "einde" ? (plaats(wij) === 1 ? "Gewonnen!" : "Eindstand") : "Tussenstand";
     const html = rij.map((t) => `<div class="rij ${t.id === ik.id ? "wij" : ""}"><span class="plaats">${plaats(t)}</span><span class="stip" style="background:${t.kleur};color:${t.kleur}"></span><span class="nm">${S.esc(t.naam)}</span><b>${t.totaal}${staat.erbij && staat.erbij[t.id] ? ` <small style="color:var(--goud);font-size:.7em">+${staat.erbij[t.id]}</small>` : ""}</b></div>`).join("");
     if ($("st-lijst").dataset.html !== html) { $("st-lijst").innerHTML = html; $("st-lijst").dataset.html = html; }
-    $("st-tekst").textContent = staat.fase === "einde" ? "Bedankt voor het meespelen en fijne feestdagen!" : "Kijk naar het grote scherm voor de volgende ronde.";
+    $("st-tekst").textContent = staat.fase === "einde" ? groet("Bedankt voor het meespelen en fijne feestdagen!") : "Kijk naar het grote scherm voor de volgende ronde.";
     if (staat.fase === "einde") eindPrijs(plaats(wij), plaats(rij[rij.length - 1]), rij.length);
     else zetPrijs(null);
     toon("s-stand");
@@ -241,6 +283,7 @@
   const BEKER = `<svg viewBox="0 0 120 140"><path d="M30 10H90V44C90 66 76 80 60 82C44 80 30 66 30 44Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><path d="M30 20H12C12 44 22 54 34 56M90 20H108C108 44 98 54 86 56" fill="none" stroke="url(#p-goud)" stroke-width="7" stroke-linecap="round"/><path d="M52 82H68V100H52Z" fill="url(#p-goud)"/><path d="M34 100H86L92 122H28Z" fill="url(#p-goud)" stroke="#8a6420" stroke-width="2"/><rect x="24" y="122" width="72" height="12" rx="3" fill="#2a1a10"/><path d="M42 18C40 36 44 56 54 70" stroke="#fffbe6" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" fill="none"/><text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#7a561b">1</text><defs><linearGradient id="p-goud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="0.4" stop-color="#e9c46a"/><stop offset="0.7" stop-color="#b8862f"/><stop offset="1" stop-color="#f3d58a"/></linearGradient></defs></svg>`;
   const medaille = (n, a, b, c) => `<svg viewBox="0 0 120 150"><path d="M38 0H58L66 58H46Z" fill="#c8102e"/><path d="M62 0H82L74 58H54Z" fill="#1f5fae"/><circle cx="60" cy="100" r="44" fill="url(#p-m${n})" stroke="${c}" stroke-width="3"/><circle cx="60" cy="100" r="34" fill="none" stroke="${c}" stroke-opacity="0.6" stroke-width="2"/><text x="60" y="117" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="${c}">${n}</text><path d="M30 84C34 72 44 64 54 62" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round" fill="none"/><defs><linearGradient id="p-m${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs></svg>`;
   const KERSTBAL = `<svg viewBox="0 0 120 150"><defs><radialGradient id="p-bal" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="#ff6b7d"/><stop offset="0.55" stop-color="#d81e36"/><stop offset="1" stop-color="#6e0a18"/></radialGradient><linearGradient id="p-dop" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset="0.4" stop-color="#f3d58a"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M60 2V20" stroke="#c9a24f" stroke-width="2"/><path d="M52 8C52 0 68 0 68 8" fill="none" stroke="#c9a24f" stroke-width="2.5"/><rect x="48" y="18" width="24" height="14" rx="3" fill="url(#p-dop)"/><circle cx="60" cy="88" r="56" fill="url(#p-bal)"/><path d="M14 74C30 62 90 62 106 74" stroke="#f3d58a" stroke-opacity="0.7" stroke-width="3" fill="none"/><ellipse cx="44" cy="90" rx="6" ry="8" fill="#2a0a10"/><circle cx="46" cy="87" r="2" fill="#ffffff"/><path class="knipoog" d="M68 92Q76 82 84 92" stroke="#2a0a10" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40 108Q60 126 82 108" stroke="#2a0a10" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="34" cy="106" r="6" fill="#ff9aa6" opacity="0.6"/><circle cx="90" cy="106" r="6" fill="#ff9aa6" opacity="0.6"/><ellipse cx="36" cy="60" rx="12" ry="7" fill="#ffffff" opacity="0.35" transform="rotate(-30 36 60)"/></svg>`;
+  const KRAT = `<svg viewBox="0 0 150 130"><g fill="#8a4a16">${[28, 60, 92].map((x) => `<path d="M${x + 5} 8H${x + 13}V30Q${x + 20} 38 ${x + 20} 50V70H${x - 2}V50Q${x - 2} 38 ${x + 5} 30Z"/><rect x="${x + 3}" y="3" width="12" height="7" rx="2" fill="#ffb93d"/>`).join("")}</g><path d="M8 48H142L136 124H14Z" fill="#d9480f"/><path d="M8 48H142L141 60H9Z" fill="#f26a2a"/><rect x="52" y="68" width="46" height="15" rx="7.5" fill="#5e1c04"/><path d="M22 92H128M23 106H127" stroke="#a8350a" stroke-width="5" stroke-linecap="round"/><g fill="#fff6e0"><circle cx="38" cy="76" r="4.5"/><circle cx="112" cy="76" r="4.5"/></g></svg>`;
   const ROZET = `<svg viewBox="0 0 120 150"><path d="M44 70L30 146L50 134L58 150L64 74ZM76 70L90 146L70 134L62 150L56 74Z" fill="#c8102e"/><g fill="url(#p-roz)">${Array.from({ length: 16 }, (_, i) => `<ellipse cx="60" cy="30" rx="11" ry="24" transform="rotate(${i * 22.5} 60 60)"/>`).join("")}</g><circle cx="60" cy="60" r="24" fill="#fbf3e4" stroke="#c9a24f" stroke-width="3"/><defs><linearGradient id="p-roz" x1="0" x2="1"><stop offset="0" stop-color="#7a1424"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs></svg>`;
   let prijsNu = null, feestKlok = null;
   function zetPrijs(soort, beeld = "") {
@@ -266,10 +309,10 @@
     }
   }
   function eindPrijs(p, laatste, aantal) {
-    const zet = (soort, beeld, label, kop, tekst) => { zetPrijs(soort, beeld); $("st-label").textContent = label; $("st-kop").textContent = kop; $("st-tekst").textContent = tekst; };
+    const zet = (soort, beeld, label, kop, tekst) => { zetPrijs(soort, beeld); $("st-label").textContent = label; $("st-kop").textContent = kop; $("st-tekst").textContent = groet(tekst); };
     if (p === 1) zet("goud", BEKER, "Winnaar van d" + naamQuiz.slice(1), "Kampioen!",
       "Tot de volgende kerstquiz mogen jullie het overal ongevraagd vertellen. Doe dat vooral. Fijne feestdagen!");
-    else if (p === laatste && aantal > 3) zet("knipoog", KERSTBAL, `Plek ${p}`, "Iemand moet de laatste zijn",
+    else if (p === laatste && aantal > 3) zet("knipoog", bier ? KRAT : KERSTBAL, `Plek ${p}`, "Iemand moet de laatste zijn",
       "En jullie waren zo vriendelijk om dat op jullie te nemen. Namens alle andere teams: dank jullie wel! Fijne feestdagen!");
     else if (p === 2) zet("zilver", medaille(2, "#ffffff", "#9aa3ad", "#5d6670"), "Tweede plaats", "Zilver!",
       "Oftewel: de eerste verliezer. Grapje, knap gedaan! Fijne feestdagen!");
