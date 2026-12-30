@@ -26,3 +26,5 @@ html[data-bier="muziek"] .tel input { background: #fff; border-color: #2a0a3c; c
 html[data-bier="muziek"] .tel input::placeholder { color: #7a5a86; -webkit-text-fill-color: #7a5a86; opacity: 1; }
 html[data-bier="muziek"] .tel .groot.goed { color: #0f5c33; }
 html[data-bier="muziek"] .tel .groot.fout { color: #a3150c; }
+
+html:is([data-bier="kennis"], [data-bier="raadsels"]) .tel .groot.fout { color: #ff8a6b; }
